@@ -10,9 +10,21 @@ import type { CalendarDay, CardSize, CardTone, CardVariant, Surprise } from '../
 
 const placeholder: Surprise = { type: 'placeholder' }
 
+/** Photo d'enfance (fichiers dans public/photos/). */
+const childhoodPhoto = (file: string, alt: string): Surprise => ({
+  type: 'photo-memory',
+  src: `photos/${file}`,
+  alt,
+  caption: "Voici d'autres photos de ton amoureux petit",
+})
+
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
   1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
+  2: { title: 'Souvenir d’enfance', surprise: childhoodPhoto('enfance-banane.jpg', 'Petit garçon au chapeau et lunettes de soleil, une banane à la main') },
+  6: { title: 'Souvenir d’enfance', surprise: childhoodPhoto('enfance-diplome-tennis.jpg', 'Petit garçon tout sourire avec son diplôme de tennis') },
+  17: { title: 'Souvenir d’enfance', surprise: childhoodPhoto('enfance-piscine.jpg', 'Petit garçon au bord de la piscine avec ses brassards verts') },
+  23: { title: 'Souvenir d’enfance', surprise: childhoodPhoto('enfance-smileys.jpg', 'Petit garçon devant une assiette de pommes de terre smileys') },
   18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
 

@@ -1,4 +1,5 @@
-import { Calendar, Check, Gift, Headphones, Link as LinkIcon, MapPin } from 'lucide-react'
+import { useState } from 'react'
+import { Calendar, Check, Download, Gift, Headphones, Link as LinkIcon, MapPin } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { CouponSurprise, LoveNoteSurprise, MediaSurprise, PhotoMemorySurprise } from '../../types/calendar'
 
@@ -42,6 +43,60 @@ export function LoveNoteView({ surprise }: { surprise: LoveNoteSurprise }) {
   )
 }
 
+/**
+ * Enregistre une photo sur l'appareil.
+ * Sur iPhone, la feuille de partage propose « Enregistrer l'image » (dans Photos) ;
+ * ailleurs, téléchargement classique du fichier.
+ */
+async function savePhoto(src: string): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const url = asset(src)
+  const name = url.split('/').pop() || 'photo.jpg'
+  const blob = await fetch(url).then((r) => r.blob())
+  const file = new File([blob], name, { type: blob.type || 'image/jpeg' })
+  const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean }
+  const touch = window.matchMedia('(hover: none)').matches
+  if (touch && nav.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] })
+      return 'shared'
+    } catch {
+      return 'cancelled'
+    }
+  }
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = name
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+  return 'downloaded'
+}
+
+function SavePhotoButton({ src }: { src: string }) {
+  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')
+  const onSave = async () => {
+    setState('busy')
+    try {
+      const result = await savePhoto(src)
+      setState(result === 'cancelled' ? 'idle' : 'done')
+    } catch {
+      setState('idle')
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={onSave}
+      disabled={state === 'busy'}
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md transition hover:brightness-110 disabled:opacity-70"
+    >
+      {state === 'done' ? <Check className="h-4 w-4" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
+      {state === 'done' ? 'Photo enregistrée' : 'Enregistrer la photo'}
+    </button>
+  )
+}
+
 export function PhotoMemoryView({ surprise }: { surprise: PhotoMemorySurprise }) {
   return (
     <figure className="mx-auto max-w-md">
@@ -51,7 +106,7 @@ export function PhotoMemoryView({ surprise }: { surprise: PhotoMemorySurprise })
         transition={{ type: 'spring', stiffness: 160, damping: 14 }}
         className="rounded-sm bg-white p-3 pb-4 shadow-[0_18px_40px_-18px_rgba(90,34,54,0.55)]"
       >
-        <img src={asset(surprise.src)} alt={surprise.alt} className="aspect-[4/5] w-full rounded-[2px] bg-blush object-cover" />
+        <img src={asset(surprise.src)} alt={surprise.alt} className="mx-auto block h-auto max-h-[52dvh] w-auto max-w-full rounded-[2px]" />
         <figcaption className="mt-3 text-center font-script text-2xl leading-snug text-encre">{surprise.caption}</figcaption>
       </motion.div>
       {(surprise.date || surprise.place) && (
@@ -66,6 +121,11 @@ export function PhotoMemoryView({ surprise }: { surprise: PhotoMemorySurprise })
               <MapPin className="h-4 w-4" aria-hidden /> {surprise.place}
             </span>
           )}
+        </div>
+      )}
+      {(surprise.downloadable ?? true) && (
+        <div className="mt-5 text-center">
+          <SavePhotoButton src={surprise.src} />
         </div>
       )}
     </figure>

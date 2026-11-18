@@ -20,6 +20,8 @@ export interface PhotoMemorySurprise {
   caption: string
   date?: string
   place?: string
+  /** Bouton « Enregistrer la photo » (true par défaut). */
+  downloadable?: boolean
 }
 
 /** Bon cadeau / activité à deux. Peut être « utilisé » (état sauvegardé dans le navigateur). */
