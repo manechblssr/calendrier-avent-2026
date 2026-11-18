@@ -27,15 +27,6 @@ export function Header({ onSecretUnlock }: HeaderProps) {
       >
         Calendrier de l'Avent
       </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.8 }}
-        className="mx-auto mt-2 max-w-md px-4 text-base font-medium text-encre-doux sm:text-lg"
-      >
-        Une surprise t'attend chaque matin à{' '}6{' '}h{' '}30, du 1er au 24{' '}décembre.
-      </motion.p>
     </header>
   )
 }
