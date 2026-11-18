@@ -13,10 +13,8 @@ interface DayCardProps {
   status: DayStatus
   /** Position dans la grille, pour l'entrée en cascade. */
   index: number
-  /** Incrémenté pour rejouer l'animation d'ouverture. */
-  replayToken: number
   onLocked: (day: number) => void
-  /** Fin de l'animation d'ouverture (premier déverrouillage ou replay). */
+  /** Fin de l'animation d'ouverture. */
   onOpened: (day: number, origin: Origin) => void
   /** Clic sur une case déjà ouverte. */
   onView: (day: number) => void
@@ -48,10 +46,9 @@ function Bow() {
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function DayCard({ data, status, index, replayToken, onLocked, onOpened, onView }: DayCardProps) {
+export function DayCard({ data, status, index, onLocked, onOpened, onView }: DayCardProps) {
   const [scope, animate] = useAnimate<HTMLButtonElement>()
   const busy = useRef(false)
-  const lastReplay = useRef(replayToken)
 
   const origin = (): Origin => {
     const r = scope.current.getBoundingClientRect()
@@ -66,19 +63,10 @@ export function DayCard({ data, status, index, replayToken, onLocked, onOpened, 
     })
   }
 
-  const playOpening = async (fromOpened: boolean) => {
+  const playOpening = async () => {
     if (busy.current) return
     busy.current = true
     try {
-      if (fromOpened) {
-        // Referme la case avant de rejouer
-        await Promise.all([
-          animate('.card-door', { rotateY: 0 }, { duration: 0.35 }),
-          animate('.ribbon-v', { scaleY: 1, opacity: 1 }, { duration: 0 }),
-          animate('.ribbon-h', { scaleX: 1, opacity: 1 }, { duration: 0 }),
-          animate('.bow', { scale: 1, rotate: 0, opacity: 1 }, { duration: 0 }),
-        ])
-      }
       if (reducedMotion()) {
         await animate('.ribbon, .bow', { opacity: 0 }, { duration: 0.2 })
       } else {
@@ -97,14 +85,6 @@ export function DayCard({ data, status, index, replayToken, onLocked, onOpened, 
     }
   }
 
-  useEffect(() => {
-    if (replayToken !== lastReplay.current) {
-      lastReplay.current = replayToken
-      void playOpening(true)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [replayToken])
-
   // Remise à zéro (mode aperçu) : on efface tout style résiduel
   useEffect(() => {
     if (!busy.current) clearInline()
@@ -120,7 +100,7 @@ export function DayCard({ data, status, index, replayToken, onLocked, onOpened, 
       busy.current = false
       return
     }
-    if (status === 'available') return playOpening(false)
+    if (status === 'available') return playOpening()
     onView(data.day)
   }
 

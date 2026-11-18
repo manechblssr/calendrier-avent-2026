@@ -29,8 +29,7 @@ export default function App() {
   const { redeemed, redeem } = useRedeemedCoupons()
   const { completed, complete, resetCompleted } = useCompletedDays()
 
-  const [modal, setModal] = useState<(ModalContent & { replayable: boolean }) | null>(null)
-  const [replayTokens, setReplayTokens] = useState<Record<number, number>>({})
+  const [modal, setModal] = useState<ModalContent | null>(null)
   const [toasts, setToasts] = useState<ToastMessage[]>([])
   const toastId = useRef(0)
 
@@ -44,7 +43,7 @@ export default function App() {
 
   const openModal = useCallback((day: number) => {
     const d = calendarDays[day - 1]
-    setModal({ day, title: d.title, surprise: d.surprise, key: `day-${day}`, replayable: true })
+    setModal({ day, title: d.title, surprise: d.surprise, key: `day-${day}` })
   }, [])
 
   const handleLocked = useCallback(
@@ -65,13 +64,6 @@ export default function App() {
     },
     [markOpened, openModal, soundOn],
   )
-
-  const handleReplay = () => {
-    if (!modal) return
-    const day = modal.day
-    setModal(null)
-    window.setTimeout(() => setReplayTokens((t) => ({ ...t, [day]: (t[day] ?? 0) + 1 })), 350)
-  }
 
   const pendingToday = (() => {
     for (let d = 24; d >= 1; d--) if (getStatus(d) === 'available') return d
@@ -103,7 +95,6 @@ export default function App() {
         <Countdown now={clock.now} pendingToday={pendingToday} onOpenPending={focusPending} />
         <CalendarGrid
           getStatus={getStatus}
-          replayTokens={replayTokens}
           onLocked={handleLocked}
           onOpened={handleOpened}
           onView={openModal}
@@ -114,7 +105,6 @@ export default function App() {
       <DayModal
         content={modal}
         onClose={() => setModal(null)}
-        onReplay={modal?.replayable ? handleReplay : undefined}
         redeemed={redeemed}
         onRedeem={redeem}
         completed={completed}
@@ -133,7 +123,7 @@ export default function App() {
             resetCompleted()
           }}
           onShowSample={(label, surprise) =>
-            setModal({ day: 0, title: `Exemple : ${label}`, surprise, key: `sample-${label}`, replayable: false })
+            setModal({ day: 0, title: `Exemple : ${label}`, surprise, key: `sample-${label}` })
           }
           onExit={clock.disablePreview}
         />

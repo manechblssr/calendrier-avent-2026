@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { RotateCcw, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import type { Surprise } from '../types/calendar'
 import { CouponView, LoveNoteView, MediaView, PhotoMemoryView, PlaceholderView } from './surprises/SimpleSurprises'
 import { MiniGameView } from './surprises/MiniGameView'
@@ -17,8 +17,6 @@ export interface ModalContent {
 interface DayModalProps {
   content: ModalContent | null
   onClose: () => void
-  /** Rejouer l'animation d'ouverture de la case (absent pour les exemples). */
-  onReplay?: () => void
   redeemed: Record<string, string>
   onRedeem: (id: string) => void
   /** Défis interactifs terminés (clé : `content.key`). */
@@ -55,7 +53,7 @@ function SurpriseBody({
 }
 
 /** Carte surprise : s'affiche par-dessus le calendrier. */
-export function DayModal({ content, onClose, onReplay, redeemed, onRedeem, completed, onComplete }: DayModalProps) {
+export function DayModal({ content, onClose, redeemed, onRedeem, completed, onComplete }: DayModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -122,21 +120,9 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem, compl
               </h2>
             </header>
 
-            <div className="px-6 pb-6 pt-4 sm:px-10">
+            <div className="px-6 pb-8 pt-4 sm:px-10">
               <SurpriseBody content={content} redeemed={redeemed} onRedeem={onRedeem} completed={completed} onComplete={onComplete} />
             </div>
-
-            {onReplay && (
-              <footer className="flex justify-center px-6 pb-7">
-                <button
-                  type="button"
-                  onClick={onReplay}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-or/60 bg-white/70 px-5 py-2 text-sm font-semibold text-encre-doux transition hover:bg-white"
-                >
-                  <RotateCcw className="h-4 w-4" aria-hidden /> Rejouer l'ouverture
-                </button>
-              </footer>
-            )}
           </motion.div>
         </motion.div>
       )}
