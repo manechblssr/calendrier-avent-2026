@@ -460,6 +460,7 @@ button {
     radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 19%, rgba(200, 200, 215, 0.35) 19.5% 23%, transparent 23.5%),
     conic-gradient(from 20deg, #ffd1dc, #fff3c4, #c9f0e4, #cfe0ff, #e8d1ff, #ffd1dc, #fff3c4, #d5f5ff, #ffc2d1, #ffd1dc),
     #f3e6ee;
+  overflow: hidden;
   -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
   mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
   box-shadow:
@@ -468,25 +469,26 @@ button {
     0 10px 24px -8px rgba(90, 34, 54, 0.45);
   will-change: transform;
 }
+.dvd::before {
+  /* Anneau transparent autour du trou, comme sur un vrai disque */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 235, 245, 0.85) 0 13%, rgba(255, 255, 255, 0.35) 13.5% 15%, transparent 15.5%);
+  pointer-events: none;
+}
 .dvd::after {
   /* Reflet lumineux fixe par rapport au disque */
+  z-index: 2;
+  pointer-events: none;
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: linear-gradient(125deg, rgba(255, 255, 255, 0.75) 0%, transparent 30%, transparent 62%, rgba(255, 255, 255, 0.45) 80%, transparent 92%);
   mix-blend-mode: soft-light;
-}
-.dvd-title {
-  fill: #9e1b3c;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 700;
-}
-.dvd-subtitle {
-  fill: #8a4a5f;
-  font-family: var(--font-sans);
-  font-weight: 700;
 }
 .dvd-sleeve {
   background:

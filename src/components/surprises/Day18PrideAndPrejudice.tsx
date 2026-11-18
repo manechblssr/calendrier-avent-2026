@@ -10,6 +10,8 @@ import type { InteractiveSurpriseProps } from './interactiveRegistry'
  * elle remplace automatiquement la pochette dessinée.
  */
 const DVD_COVER_SRC = 'media/pride-and-prejudice-dvd.jpg'
+/** Étiquette du disque Pride & Prejudice (2005). */
+const DVD_DISC_SRC = 'media/pride-and-prejudice-disc.png'
 
 /**
  * Case 18 : soirée film Pride & Prejudice, dans le canapé.
@@ -147,22 +149,13 @@ function DvdStage() {
           className="dvd relative h-full w-full rounded-full"
           style={{ rotate }}
         >
-          <svg viewBox="0 0 180 180" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-            <defs>
-              <path id="dvd-arc-top" d="M 90 90 m -64 0 a 64 64 0 1 1 128 0" />
-              <path id="dvd-arc-bottom" d="M 90 90 m -70 0 a 70 70 0 0 0 140 0" />
-            </defs>
-            <text className="dvd-title" fontSize="15">
-              <textPath href="#dvd-arc-top" startOffset="50%" textAnchor="middle">
-                Pride &amp; Prejudice
-              </textPath>
-            </text>
-            <text className="dvd-subtitle" fontSize="10">
-              <textPath href="#dvd-arc-bottom" startOffset="50%" textAnchor="middle">
-                Jane Austen — 2005
-              </textPath>
-            </text>
-          </svg>
+          {/* Étiquette du vrai DVD (fournie) : le trou central est découpé par le masque CSS */}
+          <img
+            src={DVD_DISC_SRC}
+            alt=""
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] rounded-full object-cover"
+          />
         </motion.button>
 
         {/* Cœurs et étoiles libérés au tapotement */}
