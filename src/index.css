@@ -380,3 +380,154 @@ button {
   background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.85), transparent);
   animation: shimmer 2.8s ease-in-out 0.6s infinite;
 }
+
+/* ─── Case 18 : la grosse boîte cadeau rose et or ─────────── */
+.card[data-variant='gift-box'] {
+  --a: #ffc6d6;
+  --b: #ee6f97;
+  --ribbon: #d4af37;
+}
+.card[data-variant='gift-box'] .card-door {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.7) 0%, transparent 38%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 6px, transparent 6px 16px),
+    linear-gradient(150deg, var(--a), var(--b));
+  box-shadow:
+    inset 0 0 0 2px rgba(247, 231, 206, 0.9),
+    inset 0 -14px 26px rgba(158, 27, 60, 0.25),
+    0 16px 30px -12px rgba(158, 27, 60, 0.6),
+    0 3px 0 #d4af37;
+}
+/* Ruban satiné plus large, avec reflet */
+.card[data-variant='gift-box'] .ribbon {
+  background:
+    linear-gradient(90deg, rgba(122, 90, 28, 0.35), transparent 22%, rgba(255, 248, 225, 0.85) 48%, transparent 70%, rgba(122, 90, 28, 0.35)),
+    linear-gradient(#f0d488, #c99a3a);
+}
+.card[data-variant='gift-box'] .ribbon-h {
+  background:
+    linear-gradient(180deg, rgba(122, 90, 28, 0.35), transparent 22%, rgba(255, 248, 225, 0.85) 48%, transparent 70%, rgba(122, 90, 28, 0.35)),
+    linear-gradient(90deg, #f0d488, #c99a3a);
+}
+.card[data-variant='gift-box'] .ribbon-v { width: 16%; max-width: 34px; }
+.card[data-variant='gift-box'] .ribbon-h { height: 15%; max-height: 32px; }
+/* Gros nœud en relief */
+.card[data-variant='gift-box'] .bow {
+  width: 66%;
+  max-width: 150px;
+  translate: -50% -62%;
+  filter: drop-shadow(0 5px 4px rgba(90, 34, 54, 0.4)) drop-shadow(0 0 1px rgba(255, 248, 225, 0.9));
+}
+/* Couvercle de la boîte */
+.giftbox-lid {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 24%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(158, 27, 60, 0.12));
+  box-shadow: 0 3px 6px -2px rgba(90, 34, 54, 0.35);
+  border-bottom: 1.5px solid rgba(247, 231, 206, 0.8);
+}
+/* Petits éclats brillants */
+.giftbox-glint {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff8e1;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: glint 3.4s ease-in-out infinite;
+}
+@keyframes glint {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  80% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+/* Frémissement périodique, même verrouillée */
+.card[data-variant='gift-box']:not([data-status='opened']) .card-body {
+  animation: giftbox-wobble 5s ease-in-out 2s infinite;
+}
+@keyframes giftbox-wobble {
+  0%, 82%, 100% { transform: scale(1) rotate(0); }
+  85% { transform: scale(1.04, 0.96) rotate(-1.5deg); }
+  88% { transform: scale(0.97, 1.04) rotate(1.5deg); }
+  91% { transform: scale(1.02, 0.98) rotate(-0.8deg); }
+  94% { transform: scale(1) rotate(0.4deg); }
+}
+
+/* ─── Case 18 : DVD, pochette et billets ──────────────────── */
+.dvd {
+  /* Reflets iridescents + anneau central transparent (trou découpé par masque) */
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 19%, rgba(200, 200, 215, 0.35) 19.5% 23%, transparent 23.5%),
+    conic-gradient(from 20deg, #ffd1dc, #fff3c4, #c9f0e4, #cfe0ff, #e8d1ff, #ffd1dc, #fff3c4, #d5f5ff, #ffc2d1, #ffd1dc),
+    #f3e6ee;
+  -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
+  mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+    inset 0 0 22px rgba(90, 34, 54, 0.18),
+    0 10px 24px -8px rgba(90, 34, 54, 0.45);
+  will-change: transform;
+}
+.dvd::after {
+  /* Reflet lumineux fixe par rapport au disque */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.75) 0%, transparent 30%, transparent 62%, rgba(255, 255, 255, 0.45) 80%, transparent 92%);
+  mix-blend-mode: soft-light;
+}
+.dvd-title {
+  fill: #9e1b3c;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+}
+.dvd-subtitle {
+  fill: #8a4a5f;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.dvd-sleeve {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.8), transparent 45%),
+    linear-gradient(160deg, #fff0f5, #ffc2d1 60%, #f7a8bf);
+  border: 2px solid #d4af37;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.55),
+    10px 0 18px -10px rgba(90, 34, 54, 0.6),
+    0 12px 24px -12px rgba(90, 34, 54, 0.5);
+}
+
+.ticket {
+  position: relative;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.9), transparent 40%),
+    linear-gradient(135deg, #fffaf2 0%, #ffe9ef 55%, #f6d6d0 100%);
+  box-shadow: 0 14px 28px -14px rgba(90, 34, 54, 0.55), inset 0 0 0 1.5px rgba(224, 191, 184, 0.9);
+  /* Encoches rondes des deux côtés, à la hauteur de la souche */
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 9px, #000 9.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 9px, #000 9.5px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 9px, #000 9.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 9px, #000 9.5px) right / 51% 100% no-repeat;
+}
+.ticket-stub {
+  /* Ligne perforée */
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.75) 1.6px, transparent 2px) left / 4px 9px repeat-y;
+}
+.ticket-stamp {
+  padding: 3px 10px;
+  border: 3px double #e75480;
+  border-radius: 8px;
+  color: #e75480;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  background: rgba(255, 240, 245, 0.55);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.6);
+  pointer-events: none;
+}

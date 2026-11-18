@@ -78,7 +78,7 @@ export interface InteractiveSurprise {
   component: InteractiveComponentId
 }
 
-export type InteractiveComponentId = 'kiss-challenge'
+export type InteractiveComponentId = 'kiss-challenge' | 'pride-and-prejudice'
 
 export interface PlaceholderSurprise {
   type: 'placeholder'
@@ -107,6 +107,10 @@ export interface CalendarDay {
   surprise: Surprise
   tone: CardTone
   size: CardSize
+  /** Habillage spécial dans la grille (ex. 'gift-box' : grosse boîte cadeau rose et or). */
+  variant?: CardVariant
 }
+
+export type CardVariant = 'gift-box'
 
 export type DayStatus = 'locked' | 'available' | 'opened'

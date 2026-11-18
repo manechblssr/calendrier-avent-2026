@@ -1,4 +1,4 @@
-import type { CalendarDay, CardSize, CardTone, Surprise } from '../types/calendar'
+import type { CalendarDay, CardSize, CardTone, CardVariant, Surprise } from '../types/calendar'
 
 /**
  * Contenu des 24 cases.
@@ -13,13 +13,14 @@ const placeholder: Surprise = { type: 'placeholder' }
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
   1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
+  18: { title: 'Soirée cinéma en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
 
 /**
  * Teinte et taille de chaque case.
  * Tailles : 'sm' petite, 'wide' / 'tall' moyenne (2 cases en largeur / hauteur), 'big' grande (2 × 2).
  */
-const look: Record<number, { tone: CardTone; size: CardSize }> = {
+const look: Record<number, { tone: CardTone; size: CardSize; variant?: CardVariant }> = {
   1: { tone: 'framboise', size: 'wide' },
   2: { tone: 'blush', size: 'sm' },
   3: { tone: 'champagne', size: 'sm' },
@@ -37,7 +38,7 @@ const look: Record<number, { tone: CardTone; size: CardSize }> = {
   15: { tone: 'champagne', size: 'big' },
   16: { tone: 'framboise', size: 'sm' },
   17: { tone: 'neige', size: 'sm' },
-  18: { tone: 'blush', size: 'big' },
+  18: { tone: 'bonbon', size: 'big', variant: 'gift-box' },
   19: { tone: 'bonbon', size: 'tall' },
   20: { tone: 'champagne', size: 'sm' },
   21: { tone: 'sapin', size: 'wide' },

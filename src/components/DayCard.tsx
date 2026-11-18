@@ -120,6 +120,7 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView }: Day
         className="card"
         data-tone={data.tone}
         data-status={status}
+        data-variant={data.variant}
         aria-label={`Case du ${data.day} décembre, ${STATUS_LABEL[status]}`}
       >
         <div className="card-body">
@@ -128,6 +129,14 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView }: Day
           </div>
 
           <div className="card-door">
+            {data.variant === 'gift-box' && (
+              <>
+                <span className="giftbox-lid" aria-hidden />
+                <span className="giftbox-glint" style={{ left: '18%', top: '62%' }} aria-hidden />
+                <span className="giftbox-glint" style={{ left: '78%', top: '30%', animationDelay: '1.1s' }} aria-hidden />
+                <span className="giftbox-glint" style={{ left: '70%', top: '78%', animationDelay: '2.3s' }} aria-hidden />
+              </>
+            )}
             <span className="ribbon ribbon-v" />
             <span className="ribbon ribbon-h" />
             <Bow />
