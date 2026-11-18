@@ -1,0 +1,48 @@
+import { useCallback, useState } from 'react'
+import { STORAGE_KEYS, readJSON, writeJSON } from '../utils/storage'
+
+/** Cases déjà ouvertes, sauvegardées dans le localStorage. */
+export function useOpenedDays() {
+  const [opened, setOpened] = useState<Set<number>>(() => new Set(readJSON<number[]>(STORAGE_KEYS.opened, [])))
+
+  const markOpened = useCallback((day: number) => {
+    setOpened((prev) => {
+      if (prev.has(day)) return prev
+      const next = new Set(prev).add(day)
+      writeJSON(STORAGE_KEYS.opened, [...next].sort((a, b) => a - b))
+      return next
+    })
+  }, [])
+
+  const resetOpened = useCallback(() => {
+    writeJSON(STORAGE_KEYS.opened, [])
+    setOpened(new Set())
+  }, [])
+
+  return { opened, markOpened, resetOpened }
+}
+
+/** Préférence sonore (désactivée par défaut). */
+export function useSoundPreference() {
+  const [soundOn, setSoundOn] = useState<boolean>(() => readJSON(STORAGE_KEYS.sound, false))
+  const toggleSound = useCallback(() => {
+    setSoundOn((v) => {
+      writeJSON(STORAGE_KEYS.sound, !v)
+      return !v
+    })
+  }, [])
+  return { soundOn, toggleSound }
+}
+
+/** Bons cadeaux déjà utilisés (clé : numéro du jour ou identifiant libre). */
+export function useRedeemedCoupons() {
+  const [redeemed, setRedeemed] = useState<Record<string, string>>(() => readJSON(STORAGE_KEYS.coupons, {}))
+  const redeem = useCallback((id: string) => {
+    setRedeemed((prev) => {
+      const next = { ...prev, [id]: new Date().toISOString() }
+      writeJSON(STORAGE_KEYS.coupons, next)
+      return next
+    })
+  }, [])
+  return { redeemed, redeem }
+}
