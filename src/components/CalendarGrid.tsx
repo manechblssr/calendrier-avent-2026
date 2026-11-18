@@ -9,9 +9,12 @@ interface CalendarGridProps {
   onLocked: (day: number) => void
   onOpened: (day: number, origin: Origin) => void
   onView: (day: number) => void
+  onDramaticOpen: (day: number, rect: DOMRect) => void
+  /** Case en cours d'ouverture mise en scène (masquée dans la grille). */
+  liftedDay: number | null
 }
 
-export function CalendarGrid({ getStatus, onLocked, onOpened, onView }: CalendarGridProps) {
+export function CalendarGrid({ getStatus, onLocked, onOpened, onView, onDramaticOpen, liftedDay }: CalendarGridProps) {
   return (
     <section aria-label="Les 24 cases du calendrier" className="advent-grid mx-auto w-full max-w-5xl">
       {gridOrder.map((dayNumber, index) => {
@@ -25,6 +28,8 @@ export function CalendarGrid({ getStatus, onLocked, onOpened, onView }: Calendar
             onLocked={onLocked}
             onOpened={onOpened}
             onView={onView}
+            onDramaticOpen={onDramaticOpen}
+            lifted={liftedDay === data.day}
           />
         )
       })}

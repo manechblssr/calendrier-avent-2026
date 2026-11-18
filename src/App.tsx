@@ -6,6 +6,7 @@ import { Countdown } from './components/Countdown'
 import { DayModal, type ModalContent } from './components/DayModal'
 import type { Origin } from './components/DayCard'
 import { Header } from './components/Header'
+import { OpeningStage } from './components/OpeningStage'
 import { ParticlesBackground } from './components/ParticlesBackground'
 import { PreviewBar } from './components/PreviewBar'
 import { SoundToggle } from './components/SoundToggle'
@@ -13,6 +14,7 @@ import { ToastStack, type ToastMessage } from './components/Toast'
 import { useCalendarClock } from './hooks/useCalendarClock'
 import { useCompletedDays, useOpenedDays, useRedeemedCoupons, useSoundPreference } from './hooks/usePersistentState'
 import { burstHearts, playChime } from './utils/effects'
+import { forceFullMotion } from './utils/motionPreference'
 import { formatRemaining, getDayStatus, getRemaining, getUnlockDate } from './utils/timeLock'
 
 const LOCKED_LINES = [
@@ -31,6 +33,7 @@ export default function App() {
 
   const [modal, setModal] = useState<ModalContent | null>(null)
   const [toasts, setToasts] = useState<ToastMessage[]>([])
+  const [stage, setStage] = useState<{ day: number; rect: DOMRect } | null>(null)
   const toastId = useRef(0)
 
   const showToast = useCallback((text: string) => {
@@ -65,6 +68,19 @@ export default function App() {
     [markOpened, openModal, soundOn],
   )
 
+  const handleDramaticOpen = useCallback((day: number, rect: DOMRect) => {
+    setStage((current) => current ?? { day, rect })
+  }, [])
+
+  const handleStageDone = () => {
+    if (!stage) return
+    const day = stage.day
+    markOpened(day)
+    if (soundOn) playChime()
+    window.setTimeout(() => openModal(day), 200)
+    window.setTimeout(() => setStage(null), 450)
+  }
+
   const pendingToday = (() => {
     for (let d = 24; d >= 1; d--) if (getStatus(d) === 'available') return d
     return null
@@ -85,7 +101,7 @@ export default function App() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={forceFullMotion ? 'never' : 'user'}>
       <ParticlesBackground />
       <SoundToggle soundOn={soundOn} onToggle={toggleSound} />
       <ToastStack toasts={toasts} />
@@ -98,9 +114,22 @@ export default function App() {
           onLocked={handleLocked}
           onOpened={handleOpened}
           onView={openModal}
+          onDramaticOpen={handleDramaticOpen}
+          liftedDay={stage?.day ?? null}
         />
         <footer className="mt-12 text-center font-script text-3xl text-framboise/80">Avec tout mon amour</footer>
       </main>
+
+      {stage && (
+        <OpeningStage
+          key={stage.day}
+          data={calendarDays[stage.day - 1]}
+          from={stage.rect}
+          intensity={calendarDays[stage.day - 1].size === 'big' ? 'big' : 'medium'}
+          soundOn={soundOn}
+          onDone={handleStageDone}
+        />
+      )}
 
       <DayModal
         content={modal}

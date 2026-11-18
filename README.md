@@ -16,6 +16,7 @@ npm run build    # génère dist/
 - Ajouter `?preview=true` à l'URL, **ou** cliquer 5 fois rapidement sur la petite étoile dorée de la guirlande.
 - Le bandeau en bas permet de simuler une date/heure, tout déverrouiller, refermer les cases ouvertes et afficher un exemple de chaque type de surprise.
 - Le mode reste actif pour l'onglet en cours ; la croix le désactive.
+- `&motion=full` force les animations complètes même si l'appareil demande des animations réduites (pour tester les ouvertures mises en scène).
 
 ## Remplir les cases
 

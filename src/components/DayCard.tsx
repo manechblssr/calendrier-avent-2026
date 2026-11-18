@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion, useAnimate } from 'motion/react'
 import { Heart, Lock } from 'lucide-react'
 import type { CalendarDay, DayStatus } from '../types/calendar'
+import { prefersReducedMotion } from '../utils/motionPreference'
 
 export interface Origin {
   x: number
@@ -18,6 +19,10 @@ interface DayCardProps {
   onOpened: (day: number, origin: Origin) => void
   /** Clic sur une case déjà ouverte. */
   onView: (day: number) => void
+  /** Grandes et moyennes cases : ouverture mise en scène en plein écran. */
+  onDramaticOpen: (day: number, rect: DOMRect) => void
+  /** La case est « soulevée » vers la scène d'ouverture : on la masque dans la grille. */
+  lifted: boolean
 }
 
 const STATUS_LABEL: Record<DayStatus, string> = {
@@ -28,7 +33,7 @@ const STATUS_LABEL: Record<DayStatus, string> = {
 
 const sizeClass = { sm: '', wide: 'cell-wide', tall: 'cell-tall', big: 'cell-big' } as const
 
-function Bow() {
+export function Bow() {
   return (
     <svg viewBox="0 0 64 40" className="bow" aria-hidden>
       <path
@@ -44,9 +49,9 @@ function Bow() {
   )
 }
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reducedMotion = prefersReducedMotion
 
-export function DayCard({ data, status, index, onLocked, onOpened, onView }: DayCardProps) {
+export function DayCard({ data, status, index, onLocked, onOpened, onView, onDramaticOpen, lifted }: DayCardProps) {
   const [scope, animate] = useAnimate<HTMLButtonElement>()
   const busy = useRef(false)
 
@@ -100,11 +105,12 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView }: Day
       busy.current = false
       return
     }
-    if (status === 'available') return playOpening()
+    if (status === 'available') {
+      if (data.size !== 'sm' && !reducedMotion()) return onDramaticOpen(data.day, scope.current.getBoundingClientRect())
+      return playOpening()
+    }
     onView(data.day)
   }
-
-  const big = data.size === 'big'
 
   return (
     <motion.div
@@ -122,45 +128,58 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView }: Day
         data-status={status}
         data-variant={data.variant}
         aria-label={`Case du ${data.day} décembre, ${STATUS_LABEL[status]}`}
+        style={{ opacity: lifted ? 0 : 1 }}
       >
-        <div className="card-body">
-          <div className="card-inside">
-            <Heart className="h-1/3 w-1/3 max-h-12 max-w-12 fill-framboise/80 text-framboise" strokeWidth={1.4} aria-hidden />
-          </div>
-
-          <div className="card-door">
-            {data.variant === 'gift-box' && (
-              <>
-                <span className="giftbox-lid" aria-hidden />
-                <span className="giftbox-glint" style={{ left: '18%', top: '62%' }} aria-hidden />
-                <span className="giftbox-glint" style={{ left: '78%', top: '30%', animationDelay: '1.1s' }} aria-hidden />
-                <span className="giftbox-glint" style={{ left: '70%', top: '78%', animationDelay: '2.3s' }} aria-hidden />
-              </>
-            )}
-            <span className="ribbon ribbon-v" />
-            <span className="ribbon ribbon-h" />
-            <Bow />
-            <span
-              className={`day-number absolute left-2.5 top-1.5 font-serif font-bold italic leading-none sm:left-3 sm:top-2 ${
-                big ? 'text-6xl sm:text-7xl' : 'text-4xl sm:text-5xl'
-              }`}
-            >
-              {data.day}
-            </span>
-            {status === 'locked' && (
-              <span className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-champagne to-or text-encre shadow-md ring-1 ring-white/70">
-                <Lock className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden />
-              </span>
-            )}
-            {status === 'opened' && (
-              <span className="absolute bottom-2 left-2.5 rounded-full bg-gradient-to-r from-champagne via-orrose to-or px-2.5 py-0.5 text-[11px] font-bold text-encre shadow ring-1 ring-white sm:left-3">
-                Ouvert
-              </span>
-            )}
-            <span className="shimmer" />
-          </div>
-        </div>
+        <CardFace data={data} status={status} />
       </button>
     </motion.div>
+  )
+}
+
+interface CardFaceProps {
+  data: CalendarDay
+  status: DayStatus | 'stage'
+  /** Numéro plus grand (scène d'ouverture). */
+  large?: boolean
+}
+
+/** Corps visuel d'une case (porte, ruban, nœud, numéro). Réutilisé par la scène d'ouverture. */
+export function CardFace({ data, status, large = false }: CardFaceProps) {
+  const big = data.size === 'big'
+  const numberSize = large ? (big ? 'text-8xl' : 'text-7xl') : big ? 'text-6xl sm:text-7xl' : 'text-4xl sm:text-5xl'
+  return (
+    <div className="card-body">
+      <div className="card-inside">
+        <Heart className="h-1/3 w-1/3 max-h-12 max-w-12 fill-framboise/80 text-framboise" strokeWidth={1.4} aria-hidden />
+      </div>
+
+      <div className="card-door">
+        {data.variant === 'gift-box' && (
+          <>
+            <span className="giftbox-lid" aria-hidden />
+            <span className="giftbox-glint" style={{ left: '18%', top: '62%' }} aria-hidden />
+            <span className="giftbox-glint" style={{ left: '78%', top: '30%', animationDelay: '1.1s' }} aria-hidden />
+            <span className="giftbox-glint" style={{ left: '70%', top: '78%', animationDelay: '2.3s' }} aria-hidden />
+          </>
+        )}
+        <span className="ribbon ribbon-v" />
+        <span className="ribbon ribbon-h" />
+        <Bow />
+        <span className={`day-number absolute left-2.5 top-1.5 font-serif font-bold italic leading-none sm:left-3 sm:top-2 ${numberSize}`}>
+          {data.day}
+        </span>
+        {status === 'locked' && (
+          <span className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-champagne to-or text-encre shadow-md ring-1 ring-white/70">
+            <Lock className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden />
+          </span>
+        )}
+        {status === 'opened' && (
+          <span className="absolute bottom-2 left-2.5 rounded-full bg-gradient-to-r from-champagne via-orrose to-or px-2.5 py-0.5 text-[11px] font-bold text-encre shadow ring-1 ring-white sm:left-3">
+            Ouvert
+          </span>
+        )}
+        <span className="shimmer" />
+      </div>
+    </div>
   )
 }

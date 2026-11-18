@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { prefersReducedMotion } from '../utils/motionPreference'
 
 type Kind = 'snow' | 'heart' | 'glitter'
 
@@ -74,7 +75,7 @@ export function ParticlesBackground() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = prefersReducedMotion()
     let w = 0
     let h = 0
     let small = false

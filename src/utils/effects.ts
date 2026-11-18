@@ -1,7 +1,6 @@
 import confetti from 'canvas-confetti'
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+import { prefersReducedMotion } from './motionPreference'
 
 const heart = confetti.shapeFromPath({
   path: 'M12 21s-6.7-4.35-9.33-8.06C.6 10 1.4 5.6 5.2 4.6c2.2-.58 4.2.4 5.3 2.2.1.17.9.17 1 0 1.1-1.8 3.1-2.78 5.3-2.2 3.8 1 4.6 5.4 2.53 8.34C18.7 16.65 12 21 12 21z',
@@ -49,12 +48,45 @@ export function burstKisses(): void {
 
 let audioCtx: AudioContext | null = null
 
+const getAudio = (): AudioContext => {
+  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  audioCtx ??= new Ctx()
+  return audioCtx
+}
+
+/** Montée de suspense : un son grave qui monte et vibre de plus en plus vite. */
+export function playSuspense(seconds: number): void {
+  try {
+    const ctx = getAudio()
+    const t = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    const lfo = ctx.createOscillator()
+    const lfoGain = ctx.createGain()
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(180, t)
+    osc.frequency.exponentialRampToValueAtTime(520, t + seconds)
+    lfo.frequency.setValueAtTime(4, t)
+    lfo.frequency.linearRampToValueAtTime(14, t + seconds)
+    lfoGain.gain.value = 0.03
+    gain.gain.setValueAtTime(0, t)
+    gain.gain.linearRampToValueAtTime(0.06, t + seconds * 0.8)
+    gain.gain.linearRampToValueAtTime(0, t + seconds + 0.15)
+    lfo.connect(lfoGain).connect(gain.gain)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(t)
+    lfo.start(t)
+    osc.stop(t + seconds + 0.2)
+    lfo.stop(t + seconds + 0.2)
+  } catch {
+    /* audio indisponible */
+  }
+}
+
 /** Petit carillon cristallin généré à la volée (aucun fichier audio requis). */
 export function playChime(): void {
   try {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-    audioCtx ??= new Ctx()
-    const ctx = audioCtx
+    const ctx = getAudio()
     const notes = [1318.5, 1568, 2093, 2637] // mi, sol, do, mi
     notes.forEach((freq, i) => {
       const t = ctx.currentTime + i * 0.09

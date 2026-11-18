@@ -309,7 +309,9 @@ button {
 .scratch-canvas { touch-action: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :root:not(.full-motion) *,
+  :root:not(.full-motion) *::before,
+  :root:not(.full-motion) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -532,4 +534,51 @@ button {
   background: rgba(255, 240, 245, 0.55);
   box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.6);
   pointer-events: none;
+}
+
+/* ─── Scène d'ouverture des grandes et moyennes cases ─────── */
+.stage-backdrop {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(120, 30, 70, 0.35) 0%, rgba(45, 10, 28, 0.82) 60%, rgba(25, 5, 15, 0.92) 100%);
+}
+.stage-rays {
+  position: absolute;
+  left: -360px;
+  top: -360px;
+  width: 720px;
+  height: 720px;
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 68%);
+  mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 68%);
+}
+.stage-rays-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 150, 0.55) 0deg 7deg, transparent 7deg 22deg);
+  animation: rays-spin 16s linear infinite;
+}
+@keyframes rays-spin {
+  to { transform: rotate(360deg); }
+}
+.stage-halo {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 220, 160, 0.85), rgba(255, 133, 162, 0.45) 55%, transparent);
+}
+.stage-spark {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff3c4;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px rgba(255, 220, 140, 0.9));
+}
+.stage-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 246, 220, 0.95), rgba(255, 200, 220, 0.45) 45%, transparent 75%);
+  mix-blend-mode: screen;
+}
+.stage-flash {
+  background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 236, 190, 0.8) 35%, transparent 70%);
 }
