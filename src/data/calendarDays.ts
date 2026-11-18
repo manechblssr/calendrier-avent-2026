@@ -18,10 +18,42 @@ const childhoodPhoto = (file: string, alt: string): Surprise => ({
   caption: "Voici d'autres photos de ton amoureux petit",
 })
 
+/** Petite anecdote racontée par Manech (paragraphes séparés par une ligne vide). */
+const anecdote = (body: string): Surprise => ({
+  type: 'love-note',
+  greeting: 'Mon amour,',
+  body,
+  signature: 'Manech',
+})
+
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
   1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
   2: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-banane.jpg', 'Petit garçon au chapeau et lunettes de soleil, une banane à la main') },
+  3: {
+    title: 'Petite anecdote',
+    surprise: anecdote(
+      "Quand je parle de toi à mes amis, je leur dis bien : « Margot, c'est une femme, pas une meuf. »\n\nSurtout quand un pote parle d'une fille moyennement sympathique : c'est pour leur montrer ce qu'est une femme.",
+    ),
+  },
+  8: {
+    title: 'Petite anecdote',
+    surprise: anecdote(
+      "Quand on juge mon iPhone 12 et qu'on me dit qu'il faudrait le changer, je réponds que je l'aime bien et que je ne compte pas le faire.\n\nEn vérité, c'est parce que toi, tu l'aimes bien. (Mais je l'aime bien aussi, attention !) C'est juste que du coup, je n'ai plus envie de le changer. Avant, j'avais envie de le changer… mais maintenant, je compte le garder encore longtemps.",
+    ),
+  },
+  11: {
+    title: 'Petite anecdote',
+    surprise: anecdote(
+      "Quand on était à Paris pour l'anniversaire de Jean-Noël, ma mère a dit que j'avais les lèvres sèches, et elle m'a demandé en rigolant si, quand je te fais des bisous, je ne te déchire pas la peau.\n\nJ'ai dit que non, ça va… enfin, je crois ?",
+    ),
+  },
+  20: {
+    title: 'Petite anecdote',
+    surprise: anecdote(
+      "En CE2, je crois, à l'école, on devait dire notre plat préféré. Pour faire le gars différent, j'ai dit que c'était la ratatouille…\n\nAlors qu'à l'époque, je n'aimais même pas tant que ça.",
+    ),
+  },
   6: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-diplome-tennis.jpg', 'Petit garçon tout sourire avec son diplôme de tennis') },
   17: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-piscine.jpg', 'Petit garçon au bord de la piscine avec ses brassards verts') },
   23: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-smileys.jpg', 'Petit garçon devant une assiette de pommes de terre smileys') },
