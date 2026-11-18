@@ -18,12 +18,11 @@ const childhoodPhoto = (file: string, alt: string): Surprise => ({
   caption: "Voici d'autres photos de ton amoureux petit",
 })
 
-/** Petite anecdote racontée par Manech (paragraphes séparés par une ligne vide). */
+/** Petite anecdote, signée « Ton mimi » (paragraphes séparés par une ligne vide). */
 const anecdote = (body: string): Surprise => ({
   type: 'love-note',
-  greeting: 'Mon amour,',
   body,
-  signature: 'Manech',
+  signature: 'Ton mimi',
 })
 
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
