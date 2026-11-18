@@ -13,7 +13,7 @@ const placeholder: Surprise = { type: 'placeholder' }
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
   1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
-  18: { title: 'Soirée cinéma en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
+  18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
 
 /**

@@ -5,7 +5,14 @@ import { burstHearts } from '../../utils/effects'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 /**
- * Case 18 : soirée cinéma Pride & Prejudice.
+ * Photo de la vraie jaquette du DVD (optionnelle).
+ * Dépose l'image dans `public/media/pride-and-prejudice-dvd.jpg` :
+ * elle remplace automatiquement la pochette dessinée.
+ */
+const DVD_COVER_SRC = 'media/pride-and-prejudice-dvd.jpg'
+
+/**
+ * Case 18 : soirée film Pride & Prejudice, dans le canapé.
  * Un DVD qui sort de sa pochette et tourne, deux billets en éventail
  * et un tampon « VALIDÉ ♥ » à apposer.
  */
@@ -24,7 +31,7 @@ export function Day18PrideAndPrejudice({ completedAt, onComplete }: InteractiveS
 
   return (
     <div className="mx-auto max-w-md text-center">
-      <p className="text-encre-doux">Ce soir, on éteint tout, on sort les plaids… et on se fait un classique.</p>
+      <p className="text-encre-doux">Le soir de ton choix, on éteint tout, on se blottit dans le canapé sous le plaid… et on regarde notre classique.</p>
 
       <DvdStage />
 
@@ -49,14 +56,15 @@ export function Day18PrideAndPrejudice({ completedAt, onComplete }: InteractiveS
       </motion.div>
 
       <div className="mt-6">
+        {!validatedAt && <p className="mb-3 text-sm text-encre-doux">Valables quand tu veux : appuie le soir où tu as envie de le regarder.</p>}
         {validatedAt ? (
           <motion.p
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             className="font-serif text-lg italic text-framboise"
           >
-            Billets validés le{' '}
-            {new Date(validatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. Prépare le pop-corn !
+            Billets utilisés le{' '}
+            {new Date(validatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. Le canapé t'attend !
           </motion.p>
         ) : (
           <motion.button
@@ -68,7 +76,7 @@ export function Day18PrideAndPrejudice({ completedAt, onComplete }: InteractiveS
             transition={{ delay: 1.8 }}
             className="relative min-h-14 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-bonbon via-framboise to-houx px-5 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(231,84,128,0.8)] ring-2 ring-or/70"
           >
-            <span className="relative z-10">Valider mes 2 billets pour ce soir</span>
+            <span className="relative z-10">Utiliser mes 2 billets</span>
             <span className="kiss-shine" aria-hidden />
           </motion.button>
         )}
@@ -91,6 +99,7 @@ const BOOST_SPEED = 900
 
 function DvdStage() {
   const reduced = useReducedMotion()
+  const [coverOk, setCoverOk] = useState(true)
   const rotate = useMotionValue(0)
   const speed = useRef(BASE_SPEED)
   const [sparks, setSparks] = useState<Spark[]>([])
@@ -119,7 +128,7 @@ function DvdStage() {
   }
 
   return (
-    <div className="relative mx-auto mt-4 h-[210px] w-full max-w-[320px]" aria-label="DVD Pride & Prejudice, Édition Amoureux">
+    <div className="relative mx-auto mt-4 h-[210px] w-full max-w-[320px]" aria-label="DVD du film Pride & Prejudice">
       {/* Le disque : glisse hors de la pochette puis tourne */}
       <motion.div
         className="absolute left-1/2 top-1/2 h-[180px] w-[180px]"
@@ -150,7 +159,7 @@ function DvdStage() {
             </text>
             <text className="dvd-subtitle" fontSize="10">
               <textPath href="#dvd-arc-bottom" startOffset="50%" textAnchor="middle">
-                — Édition Amoureux —
+                Jane Austen — 2005
               </textPath>
             </text>
           </svg>
@@ -179,17 +188,34 @@ function DvdStage() {
 
       {/* La pochette, devant le disque */}
       <motion.div
-        className="dvd-sleeve absolute left-1/2 top-1/2 flex h-[176px] w-[132px] flex-col items-center justify-center rounded-xl px-3 text-center"
+        className="dvd-sleeve absolute left-1/2 top-1/2 flex h-[176px] w-[132px] flex-col items-center justify-center overflow-hidden rounded-xl px-3 text-center"
         style={{ marginLeft: -132, marginTop: -88 }}
         initial={{ opacity: 0, x: -20, rotate: -6 }}
         animate={{ opacity: 1, x: -18, rotate: -4 }}
         transition={{ type: 'spring', stiffness: 160, damping: 16 }}
       >
-        <span className="text-[10px] font-bold text-or">Édition Amoureux</span>
-        <span className="mt-1 font-script text-[1.9rem] leading-[1.05] text-houx">
-          Pride &amp; Prejudice
-        </span>
-        <Heart className="mt-2 h-4 w-4 fill-framboise text-framboise" aria-hidden />
+        {coverOk ? (
+          <img
+            src={DVD_COVER_SRC}
+            alt="Jaquette du DVD Pride & Prejudice"
+            className="absolute inset-0 h-full w-full object-cover"
+            onError={() => setCoverOk(false)}
+          />
+        ) : (
+          <>
+            <span className="text-[9px] font-bold text-encre-doux">Keira Knightley</span>
+            <span className="text-[9px] font-bold text-encre-doux">Matthew Macfadyen</span>
+            <span className="mt-2 font-serif text-[1.45rem] font-bold leading-[1.05] text-houx">
+              Pride
+              <br />
+              <span className="font-script text-[1.6rem] font-normal text-or">&amp;</span>
+              <br />
+              Prejudice
+            </span>
+            <span className="mt-2 text-[9px] font-semibold text-encre-doux">D'après Jane Austen</span>
+            <span className="mt-1.5 rounded-sm border border-encre/30 px-1 text-[9px] font-bold text-encre">DVD</span>
+          </>
+        )}
       </motion.div>
 
       <p className="pointer-events-none absolute -bottom-1 right-1 text-[11px] font-semibold text-encre-doux">Tapote le DVD</p>
@@ -224,9 +250,9 @@ function Ticket({ index, recipient, validated, animateStamp }: TicketProps) {
       >
         <div className="flex-1 py-3 pl-5 pr-3">
           <p className="text-[10px] font-bold text-or">Billet {index + 1}/2 ({recipient})</p>
-          <p className="mt-0.5 font-serif text-[0.95rem] font-bold leading-tight text-houx">Soirée Cinéma en Amoureux</p>
+          <p className="mt-0.5 font-serif text-[0.95rem] font-bold leading-tight text-houx">Soirée film en amoureux</p>
           <p className="font-script text-2xl leading-tight text-framboise">Pride &amp; Prejudice</p>
-          <p className="mt-1 text-[11px] font-semibold text-encre-doux">Place : Carré VIP — Tous les deux</p>
+          <p className="mt-1 text-[11px] font-semibold text-encre-doux">Place : le canapé, sous le plaid</p>
         </div>
         <div className="ticket-stub flex w-[62px] flex-col items-center justify-center gap-1 pr-2">
           <span className="font-serif text-xl font-bold text-houx">{index + 1}/2</span>
