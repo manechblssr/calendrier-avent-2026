@@ -17,8 +17,13 @@ interface Rect {
 }
 
 const ARENA_PAD = 8
-/** Taille maximale atteinte par « Avec plaisir » à force de pulser. */
-const YES_MAX_SCALE = 1.24
+/** Croissance de « Avec plaisir » à chaque tentative sur « Ah ça non ». */
+const YES_GROWTH_PER_DODGE = 0.08
+/** Plafond absolu ; en pratique, la largeur de l'arène limite souvent avant. */
+const YES_SCALE_CAP = 1.8
+
+/** Échelle de « Avec plaisir » après `dodges` tentatives, bornée par `max`. */
+const yesScaleFor = (dodges: number, max: number) => Math.min(1 + dodges * YES_GROWTH_PER_DODGE, max)
 const TAUNTS = ['Raté !', 'Presque…', 'Hop, par ici !']
 const FINAL_TAUNT = "Trop lente ! Il ne reste plus qu'un choix…"
 
@@ -98,9 +103,20 @@ function Challenge({ onYes }: { onYes: () => void }) {
   // « Avec plaisir » pulse et grossit un peu à chaque tentative sur les autres boutons
   useEffect(() => {
     if (nudges === 0 || !yesScope.current) return
-    const base = 1 + Math.min(nudges, 5) * 0.03
-    void animateYes(yesScope.current, { scale: [base - 0.03, Math.min(base + 0.1, YES_MAX_SCALE), base] }, { duration: 0.5, ease: 'easeOut' })
+    // Grossit d'un cran à chaque esquive de « Ah ça non », et pulse à chaque tentative
+    const max = yesMaxScale()
+    const size = yesScaleFor(dodges, max)
+    void animateYes(yesScope.current, { scale: [size, Math.min(size + 0.12, max), size] }, { duration: 0.5, ease: 'easeOut' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nudges, animateYes, yesScope])
+
+  /** Taille maximale de « Avec plaisir » : il ne doit jamais déborder de l'arène. */
+  const yesMaxScale = () => {
+    const arena = arenaRef.current
+    const yes = yesScope.current
+    if (!arena || !yes) return YES_SCALE_CAP
+    return Math.max(1, Math.min(YES_SCALE_CAP, (arena.clientWidth - 16) / yes.offsetWidth))
+  }
 
   const flee = () => {
     const now = performance.now()
@@ -123,8 +139,10 @@ function Challenge({ onYes }: { onYes: () => void }) {
       const yr = yesEl.getBoundingClientRect()
       const cx = yr.left + yr.width / 2 - a.left
       const cy = yr.top + yr.height / 2 - a.top
-      const yw = yesEl.offsetWidth * YES_MAX_SCALE
-      const yh = yesEl.offsetHeight * YES_MAX_SCALE
+      // Taille qu'il aura après cette esquive (+ le pic de la pulsation)
+      const scale = Math.min(yesScaleFor(dodges + 1, yesMaxScale()) + 0.12, yesMaxScale())
+      const yw = yesEl.offsetWidth * scale
+      const yh = yesEl.offsetHeight * scale
       forbidden.push(inflate({ x: cx - yw / 2, y: cy - yh / 2, w: yw, h: yh }, 10))
     }
     const jailRect = relRect(jailRef.current, a)
@@ -196,7 +214,7 @@ function Challenge({ onYes }: { onYes: () => void }) {
         className="relative mt-5 h-[340px] w-full overflow-hidden rounded-3xl border-[1.5px] border-dashed border-or/50 bg-white/40"
       >
         {/* 1. Avec plaisir */}
-        <div className="absolute inset-x-0 top-6 flex justify-center">
+        <div className="absolute inset-x-0 top-9 flex justify-center">
           <motion.button
             ref={yesScope}
             type="button"
