@@ -53,7 +53,7 @@ function Quiz({ game }: { game: QuizGame }) {
                     onClick={() => choose(i)}
                     disabled={picked != null}
                     animate={state === 'wrong' ? { x: [0, -6, 6, -4, 0] } : state === 'right' ? { scale: [1, 1.04, 1] } : {}}
-                    className={`rounded-2xl border-2 px-4 py-3 text-left font-semibold transition ${
+                    className={`min-h-11 rounded-2xl border-2 px-4 py-3 text-left font-semibold transition ${
                       state === 'right'
                         ? 'border-sapin bg-sapin/10 text-sapin'
                         : state === 'wrong'
@@ -73,7 +73,7 @@ function Quiz({ game }: { game: QuizGame }) {
                 <button
                   type="button"
                   onClick={next}
-                  className="mt-3 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md"
+                  className="mt-3 min-h-11 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md"
                 >
                   {step + 1 < game.questions.length ? 'Question suivante' : 'Voir mon score'}
                 </button>

@@ -4,6 +4,7 @@ import { RotateCcw, X } from 'lucide-react'
 import type { Surprise } from '../types/calendar'
 import { CouponView, LoveNoteView, MediaView, PhotoMemoryView, PlaceholderView } from './surprises/SimpleSurprises'
 import { MiniGameView } from './surprises/MiniGameView'
+import { interactiveRegistry } from './surprises/interactiveRegistry'
 
 export interface ModalContent {
   day: number
@@ -20,9 +21,18 @@ interface DayModalProps {
   onReplay?: () => void
   redeemed: Record<string, string>
   onRedeem: (id: string) => void
+  /** Défis interactifs terminés (clé : `content.key`). */
+  completed: Record<string, string>
+  onComplete: (id: string) => void
 }
 
-function SurpriseBody({ content, redeemed, onRedeem }: { content: ModalContent } & Pick<DayModalProps, 'redeemed' | 'onRedeem'>) {
+function SurpriseBody({
+  content,
+  redeemed,
+  onRedeem,
+  completed,
+  onComplete,
+}: { content: ModalContent } & Pick<DayModalProps, 'redeemed' | 'onRedeem' | 'completed' | 'onComplete'>) {
   const s = content.surprise
   switch (s.type) {
     case 'love-note':
@@ -35,13 +45,17 @@ function SurpriseBody({ content, redeemed, onRedeem }: { content: ModalContent }
       return <MediaView surprise={s} />
     case 'mini-game':
       return <MiniGameView surprise={s} />
+    case 'interactive': {
+      const Component = interactiveRegistry[s.component]
+      return <Component completedAt={completed[content.key]} onComplete={() => onComplete(content.key)} />
+    }
     case 'placeholder':
       return <PlaceholderView day={content.day} />
   }
 }
 
 /** Carte surprise : s'affiche par-dessus le calendrier. */
-export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: DayModalProps) {
+export function DayModal({ content, onClose, onReplay, redeemed, onRedeem, completed, onComplete }: DayModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -63,7 +77,7 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: Day
       {content && (
         <motion.div
           key="overlay"
-          className="fixed inset-0 z-40 flex items-end justify-center bg-encre/35 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+          className="safe-overlay fixed inset-x-0 top-0 z-40 flex items-end justify-center bg-encre/35 backdrop-blur-sm sm:items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -78,7 +92,7 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: Day
             animate={{ y: 0, scale: 1, rotateX: 0, opacity: 1 }}
             exit={{ y: 40, scale: 0.92, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 210, damping: 20 }}
-            className="paper relative max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-white shadow-[0_30px_80px_-30px_rgba(90,34,54,0.7)] ring-1 ring-or/40"
+            className="paper relative max-h-full w-full max-w-xl overflow-y-auto overscroll-contain rounded-[28px] border border-white shadow-[0_30px_80px_-30px_rgba(90,34,54,0.7)] ring-1 ring-or/40"
             style={{ transformPerspective: 1000 }}
           >
             {/* Liseré doré */}
@@ -89,7 +103,7 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: Day
               type="button"
               onClick={onClose}
               aria-label="Fermer"
-              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/80 text-encre shadow transition hover:rotate-90 hover:text-framboise"
+              className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/80 text-encre shadow transition hover:rotate-90 hover:text-framboise"
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
@@ -109,7 +123,7 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: Day
             </header>
 
             <div className="px-6 pb-6 pt-4 sm:px-10">
-              <SurpriseBody content={content} redeemed={redeemed} onRedeem={onRedeem} />
+              <SurpriseBody content={content} redeemed={redeemed} onRedeem={onRedeem} completed={completed} onComplete={onComplete} />
             </div>
 
             {onReplay && (
@@ -117,7 +131,7 @@ export function DayModal({ content, onClose, onReplay, redeemed, onRedeem }: Day
                 <button
                   type="button"
                   onClick={onReplay}
-                  className="inline-flex items-center gap-2 rounded-full border border-or/60 bg-white/70 px-4 py-2 text-sm font-semibold text-encre-doux transition hover:bg-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-or/60 bg-white/70 px-5 py-2 text-sm font-semibold text-encre-doux transition hover:bg-white"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden /> Rejouer l'ouverture
                 </button>

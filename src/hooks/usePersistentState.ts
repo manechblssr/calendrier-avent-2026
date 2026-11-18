@@ -34,6 +34,24 @@ export function useSoundPreference() {
   return { soundOn, toggleSound }
 }
 
+/** Cases dont le défi interactif a été terminé (ex. case 1 : bisou accepté). */
+export function useCompletedDays() {
+  const [completed, setCompleted] = useState<Record<string, string>>(() => readJSON(STORAGE_KEYS.completed, {}))
+  const complete = useCallback((id: string) => {
+    setCompleted((prev) => {
+      if (prev[id]) return prev
+      const next = { ...prev, [id]: new Date().toISOString() }
+      writeJSON(STORAGE_KEYS.completed, next)
+      return next
+    })
+  }, [])
+  const resetCompleted = useCallback(() => {
+    writeJSON(STORAGE_KEYS.completed, {})
+    setCompleted({})
+  }, [])
+  return { completed, complete, resetCompleted }
+}
+
 /** Bons cadeaux déjà utilisés (clé : numéro du jour ou identifiant libre). */
 export function useRedeemedCoupons() {
   const [redeemed, setRedeemed] = useState<Record<string, string>>(() => readJSON(STORAGE_KEYS.coupons, {}))

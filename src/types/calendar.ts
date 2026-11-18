@@ -1,5 +1,5 @@
 /** Types de surprises qu'une case peut contenir. */
-export type SurpriseType = 'love-note' | 'photo-memory' | 'coupon' | 'media' | 'mini-game' | 'placeholder'
+export type SurpriseType = 'love-note' | 'photo-memory' | 'coupon' | 'media' | 'mini-game' | 'interactive' | 'placeholder'
 
 /** Lettre douce, poème, mot d'amour. */
 export interface LoveNoteSurprise {
@@ -68,6 +68,18 @@ export interface ScratchGame {
 
 export type MiniGameSurprise = { type: 'mini-game' } & (QuizGame | ScratchGame)
 
+/**
+ * Surprise sur mesure : un composant React dédié, enregistré dans
+ * `src/components/surprises/interactiveRegistry.tsx`.
+ */
+export interface InteractiveSurprise {
+  type: 'interactive'
+  /** Identifiant du composant dans le registre. */
+  component: InteractiveComponentId
+}
+
+export type InteractiveComponentId = 'kiss-challenge'
+
 export interface PlaceholderSurprise {
   type: 'placeholder'
 }
@@ -78,6 +90,7 @@ export type Surprise =
   | CouponSurprise
   | MediaSurprise
   | MiniGameSurprise
+  | InteractiveSurprise
   | PlaceholderSurprise
 
 /** Teinte de la case dans la grille. */

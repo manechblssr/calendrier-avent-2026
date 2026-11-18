@@ -12,7 +12,7 @@ const placeholder: Surprise = { type: 'placeholder' }
 
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
-  // 1: { title: 'Un premier mot doux', surprise: { type: 'love-note', body: '…' } },
+  1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
 }
 
 /**

@@ -9,7 +9,7 @@ export interface ToastMessage {
 /** Bulle d'information mignonne affichée en haut de l'écran. */
 export function ToastStack({ toasts }: { toasts: ToastMessage[] }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
+    <div className="pointer-events-none safe-top fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div

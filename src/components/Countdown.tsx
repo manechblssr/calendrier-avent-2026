@@ -61,7 +61,7 @@ export function Countdown({ now, pendingToday, onOpenPending }: CountdownProps) 
         <button
           type="button"
           onClick={onOpenPending}
-          className="mt-3 rounded-full bg-gradient-to-r from-bonbon to-framboise px-4 py-1.5 text-sm font-bold text-white shadow-md transition hover:brightness-110"
+          className="mt-3 min-h-11 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 text-sm font-bold text-white shadow-md transition hover:brightness-110"
         >
           La case {pendingToday} t'attend
         </button>

@@ -77,19 +77,24 @@ export function ParticlesBackground() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let w = 0
     let h = 0
+    let small = false
     let particles: Particle[] = []
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = window.innerWidth
-      h = window.innerHeight
+      small = w < 640
+      // Marge sous l'écran : couvre la zone libérée quand la barre Safari se rétracte
+      h = window.innerHeight + (small ? 140 : 0)
       canvas.width = w * dpr
       canvas.height = h * dpr
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const target = Math.round(Math.min(140, Math.max(45, (w * h) / 11000)) * (reduced ? 0.4 : 1))
+      // Petits écrans (iPhone) : 28 particules max, sans ombres floues, pour rester à 60 fps
+      const base = small ? 28 : Math.min(140, Math.max(45, (w * h) / 11000))
+      const target = Math.round(base * (reduced ? 0.4 : 1))
       particles = Array.from({ length: target }, () => spawn(w, h, true))
     }
 
@@ -122,8 +127,10 @@ export function ParticlesBackground() {
           const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.05 + p.phase * 4))
           ctx.globalAlpha = tw
           ctx.fillStyle = p.color
-          ctx.shadowColor = p.color
-          ctx.shadowBlur = 6
+          if (!small) {
+            ctx.shadowColor = p.color
+            ctx.shadowBlur = 6
+          }
           ctx.beginPath()
           // petite étoile à 4 branches
           const s = p.size * 1.6
@@ -142,27 +149,46 @@ export function ParticlesBackground() {
           ctx.globalAlpha = 0.55 + p.depth * 0.45
           ctx.rotate(p.phase)
           ctx.strokeStyle = p.color
-          ctx.shadowColor = 'rgba(231, 84, 128, 0.35)'
-          ctx.shadowBlur = 4
+          if (!small) {
+            ctx.shadowColor = 'rgba(231, 84, 128, 0.35)'
+            ctx.shadowBlur = 4
+          }
           drawSnow(ctx, p.size)
         }
         ctx.restore()
       }
-      if (!reduced) raf = requestAnimationFrame(frame)
+      if (!reduced && !document.hidden) raf = requestAnimationFrame(frame)
     }
 
+    // Pause quand l'onglet est en arrière-plan (batterie)
+    const onVisibility = () => {
+      cancelAnimationFrame(raf)
+      if (!document.hidden && !reduced) raf = requestAnimationFrame(frame)
+    }
+
+    // Sur iOS, la barre d'adresse déclenche des resize en rafale : on ne régénère que si la largeur change
+    let lastWidth = 0
+    const onResize = () => {
+      if (window.innerWidth === lastWidth && Math.abs(window.innerHeight + (small ? 140 : 0) - h) < 160) return
+      lastWidth = window.innerWidth
+      resize()
+    }
+
+    lastWidth = window.innerWidth
     resize()
     frame()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', onResize)
+    document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pointermove', onPointer, { passive: true })
     window.addEventListener('pointerdown', onPointer, { passive: true })
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', onResize)
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('pointerdown', onPointer)
     }
   }, [])
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed left-0 top-0 -z-10" />
 }

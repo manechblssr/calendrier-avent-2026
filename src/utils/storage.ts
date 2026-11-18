@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   opened: `${PREFIX}opened`,
   sound: `${PREFIX}sound`,
   coupons: `${PREFIX}coupons`,
+  completed: `${PREFIX}completed`,
   preview: `${PREFIX}preview`,
 } as const
 

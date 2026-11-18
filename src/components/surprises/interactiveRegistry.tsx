@@ -1,0 +1,16 @@
+import type { ComponentType } from 'react'
+import type { InteractiveComponentId } from '../../types/calendar'
+import { Day1KissChallenge } from './Day1KissChallenge'
+
+/** Props communes à toutes les surprises interactives. */
+export interface InteractiveSurpriseProps {
+  /** Date de réussite si le défi est déjà terminé. */
+  completedAt?: string
+  /** À appeler quand le défi est terminé (enregistré dans le localStorage). */
+  onComplete: () => void
+}
+
+/** Registre des composants de surprise sur mesure. */
+export const interactiveRegistry: Record<InteractiveComponentId, ComponentType<InteractiveSurpriseProps>> = {
+  'kiss-challenge': Day1KissChallenge,
+}

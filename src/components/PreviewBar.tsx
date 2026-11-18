@@ -24,7 +24,7 @@ const presets: { label: string; day: number; h: number; m: number }[] = [
 ]
 
 const chip =
-  'rounded-full border border-encre/15 bg-white/80 px-3 py-1 text-xs font-semibold text-encre transition hover:border-framboise hover:text-framboise'
+  'min-h-11 rounded-full border border-encre/15 bg-white/80 px-3.5 py-1 text-xs font-semibold text-encre transition hover:border-framboise hover:text-framboise'
 
 /** Bandeau discret du mode aperçu : simuler une date, tout déverrouiller, voir les exemples. */
 export function PreviewBar(props: PreviewBarProps) {
@@ -45,20 +45,20 @@ export function PreviewBar(props: PreviewBarProps) {
     <motion.aside
       initial={{ y: 80 }}
       animate={{ y: 0 }}
-      className="fixed inset-x-2 bottom-2 z-30 mx-auto max-w-3xl rounded-2xl border border-white/80 bg-white/85 text-sm text-encre shadow-[0_12px_40px_-12px_rgba(90,34,54,0.5)] backdrop-blur-md"
+      className="safe-bottom fixed inset-x-2 z-30 mx-auto max-w-3xl rounded-2xl border border-white/80 bg-white/85 text-sm text-encre shadow-[0_12px_40px_-12px_rgba(90,34,54,0.5)] backdrop-blur-md"
       aria-label="Mode aperçu"
     >
-      <div className="flex items-center gap-2 px-3 py-2">
+      <div className="flex items-center gap-1 py-0.5 pl-3 pr-1">
         <Eye className="h-4 w-4 shrink-0 text-framboise" aria-hidden />
         <p className="min-w-0 flex-1 truncate">
           <strong>Aperçu</strong> <span className="text-encre-doux">{isSimulated ? 'heure simulée' : 'heure réelle'} :</span>{' '}
           <span className="tabular-nums">{clock}</span>
           {unlockAll && <span className="ml-1 text-framboise">(tout déverrouillé)</span>}
         </p>
-        <button type="button" onClick={() => setExpanded((v) => !v)} className="rounded-full p-1.5 hover:bg-poudre/50" aria-label={expanded ? 'Réduire' : 'Déplier'}>
+        <button type="button" onClick={() => setExpanded((v) => !v)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-poudre/50" aria-label={expanded ? 'Réduire' : 'Déplier'}>
           {expanded ? <ChevronDown className="h-4 w-4" aria-hidden /> : <ChevronUp className="h-4 w-4" aria-hidden />}
         </button>
-        <button type="button" onClick={onExit} className="rounded-full p-1.5 hover:bg-poudre/50" aria-label="Quitter le mode aperçu">
+        <button type="button" onClick={onExit} className="grid h-11 w-11 place-items-center rounded-full hover:bg-poudre/50" aria-label="Quitter le mode aperçu">
           <X className="h-4 w-4" aria-hidden />
         </button>
       </div>
@@ -74,7 +74,7 @@ export function PreviewBar(props: PreviewBarProps) {
                     type="datetime-local"
                     value={toWallClockInput(now)}
                     onChange={(e) => onSimulate(fromWallClockInput(e.target.value))}
-                    className="rounded-lg border border-encre/15 bg-white px-2 py-1 text-xs"
+                    className="min-h-11 rounded-lg border border-encre/15 bg-white px-2 py-1 text-base sm:text-xs"
                   />
                 </label>
                 {presets.map((p) => (
@@ -88,8 +88,8 @@ export function PreviewBar(props: PreviewBarProps) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold">
-                  <input type="checkbox" checked={unlockAll} onChange={(e) => onUnlockAll(e.target.checked)} className="accent-framboise" />
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-xs font-semibold">
+                  <input type="checkbox" checked={unlockAll} onChange={(e) => onUnlockAll(e.target.checked)} className="h-5 w-5 accent-framboise" />
                   Tout déverrouiller
                 </label>
                 <button type="button" className={chip} onClick={onResetOpened}>

@@ -24,6 +24,29 @@ export function burstHearts(origin: { x: number; y: number } = { x: 0.5, y: 0.5 
   }, 260)
 }
 
+const emojiShapes = (() => {
+  try {
+    return ['💋', '💖', '😘'].map((text) => confetti.shapeFromText({ text, scalar: 2.4 }))
+  } catch {
+    return [heart]
+  }
+})()
+
+/** Pluie de bisous : emojis 💋 💖 😘 et cœurs, depuis le bas et les côtés de l'écran. */
+export function burstKisses(): void {
+  const reduced = prefersReducedMotion()
+  const base = { zIndex: 60, disableForReducedMotion: false, colors: COLORS }
+  const small = window.innerWidth < 640
+  const n = (count: number) => Math.round(count * (reduced ? 0.3 : small ? 0.6 : 1))
+  confetti({ ...base, particleCount: n(45), spread: 110, startVelocity: 45, origin: { x: 0.5, y: 0.7 }, shapes: emojiShapes, scalar: 2.4, flat: true, ticks: 280 })
+  confetti({ ...base, particleCount: n(60), spread: 140, startVelocity: 38, origin: { x: 0.5, y: 0.6 }, shapes: [heart], scalar: 1.5, ticks: 240 })
+  if (reduced) return
+  setTimeout(() => {
+    confetti({ ...base, particleCount: n(30), angle: 60, spread: 60, origin: { x: 0, y: 0.8 }, shapes: emojiShapes, scalar: 2.2, flat: true })
+    confetti({ ...base, particleCount: n(30), angle: 120, spread: 60, origin: { x: 1, y: 0.8 }, shapes: emojiShapes, scalar: 2.2, flat: true })
+  }, 300)
+}
+
 let audioCtx: AudioContext | null = null
 
 /** Petit carillon cristallin généré à la volée (aucun fichier audio requis). */

@@ -11,7 +11,7 @@ import { PreviewBar } from './components/PreviewBar'
 import { SoundToggle } from './components/SoundToggle'
 import { ToastStack, type ToastMessage } from './components/Toast'
 import { useCalendarClock } from './hooks/useCalendarClock'
-import { useOpenedDays, useRedeemedCoupons, useSoundPreference } from './hooks/usePersistentState'
+import { useCompletedDays, useOpenedDays, useRedeemedCoupons, useSoundPreference } from './hooks/usePersistentState'
 import { burstHearts, playChime } from './utils/effects'
 import { formatRemaining, getDayStatus, getRemaining, getUnlockDate } from './utils/timeLock'
 
@@ -27,6 +27,7 @@ export default function App() {
   const { opened, markOpened, resetOpened } = useOpenedDays()
   const { soundOn, toggleSound } = useSoundPreference()
   const { redeemed, redeem } = useRedeemedCoupons()
+  const { completed, complete, resetCompleted } = useCompletedDays()
 
   const [modal, setModal] = useState<(ModalContent & { replayable: boolean }) | null>(null)
   const [replayTokens, setReplayTokens] = useState<Record<number, number>>({})
@@ -97,7 +98,7 @@ export default function App() {
       <SoundToggle soundOn={soundOn} onToggle={toggleSound} />
       <ToastStack toasts={toasts} />
 
-      <main className={`mx-auto max-w-6xl px-4 sm:px-6 ${clock.isPreview ? 'pb-56' : 'pb-16'}`}>
+      <main className={`mx-auto max-w-6xl px-4 sm:px-6 ${clock.isPreview ? 'safe-main-preview' : 'safe-main'}`}>
         <Header onSecretUnlock={enablePreview} />
         <Countdown now={clock.now} pendingToday={pendingToday} onOpenPending={focusPending} />
         <CalendarGrid
@@ -116,6 +117,8 @@ export default function App() {
         onReplay={modal?.replayable ? handleReplay : undefined}
         redeemed={redeemed}
         onRedeem={redeem}
+        completed={completed}
+        onComplete={complete}
       />
 
       {clock.isPreview && (
@@ -125,7 +128,10 @@ export default function App() {
           unlockAll={clock.unlockAll}
           onSimulate={clock.simulate}
           onUnlockAll={clock.setUnlockAll}
-          onResetOpened={resetOpened}
+          onResetOpened={() => {
+            resetOpened()
+            resetCompleted()
+          }}
           onShowSample={(label, surprise) =>
             setModal({ day: 0, title: `Exemple : ${label}`, surprise, key: `sample-${label}`, replayable: false })
           }

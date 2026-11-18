@@ -66,7 +66,7 @@ export function Garland({ onSecretUnlock }: GarlandProps) {
   const points = Array.from({ length: 121 }, (_, i) => `${(i / 120) * 1000},${wireY(i / 120)}`).join(' ')
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-[70px]">
+    <div className="safe-garland pointer-events-none absolute inset-x-0 h-[70px]">
       <svg className="absolute inset-0 h-[60px] w-full" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden>
         <polyline points={points} fill="none" stroke="#7a5a2a" strokeWidth="1.6" vectorEffect="non-scaling-stroke" opacity="0.7" />
       </svg>
@@ -75,7 +75,7 @@ export function Garland({ onSecretUnlock }: GarlandProps) {
         type="button"
         onClick={handleStar}
         aria-label="Étoile décorative"
-        className="pointer-events-auto absolute left-1/2 top-0.5 -translate-x-1/2 p-1 text-or opacity-80 transition hover:opacity-100"
+        className="pointer-events-auto absolute -top-3 grid h-11 w-11 -translate-x-1/2 place-items-center text-or opacity-80 transition hover:opacity-100"
         style={{ left: `${(1 / SWAGS) * 100}%` }}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

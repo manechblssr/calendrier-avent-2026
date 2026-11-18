@@ -109,7 +109,7 @@ export function CouponView({ surprise, redeemedAt, onRedeem }: CouponViewProps) 
             <button
               type="button"
               onClick={onRedeem}
-              className="rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md transition hover:brightness-110"
+              className="min-h-11 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md transition hover:brightness-110"
             >
               Utiliser ce bon
             </button>
@@ -162,7 +162,7 @@ export function MediaView({ surprise }: { surprise: MediaSurprise }) {
             href={surprise.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-bonbon to-framboise px-5 py-2 font-bold text-white shadow-md"
           >
             <LinkIcon className="h-4 w-4" aria-hidden /> Ouvrir
           </a>
