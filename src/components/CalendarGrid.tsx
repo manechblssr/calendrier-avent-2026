@@ -1,3 +1,5 @@
+import { motion } from 'motion/react'
+import { Heart } from 'lucide-react'
 import { calendarDays, gridOrder } from '../data/calendarDays'
 import type { DayStatus } from '../types/calendar'
 import { DayCard, type Origin } from './DayCard'
@@ -28,6 +30,17 @@ export function CalendarGrid({ getStatus, replayTokens, onLocked, onOpened, onVi
           />
         )
       })}
+      {/* Tuile décorative : comble la fin de la dernière ligne (3 places sur ordinateur, 1 sur tablette) */}
+      <motion.div
+        aria-hidden
+        className="grid-filler"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 1.2 + gridOrder.length * 0.05 }}
+      >
+        <span className="font-script text-3xl leading-tight text-framboise lg:text-5xl">Joyeux Noël</span>
+        <Heart className="h-4 w-4 fill-bonbon text-bonbon" strokeWidth={1.5} />
+      </motion.div>
     </section>
   )
 }

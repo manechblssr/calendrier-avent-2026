@@ -15,27 +15,30 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
   // 1: { title: 'Un premier mot doux', surprise: { type: 'love-note', body: '…' } },
 }
 
-/** Teinte et taille de chaque case. */
+/**
+ * Teinte et taille de chaque case.
+ * Tailles : 'sm' petite, 'wide' / 'tall' moyenne (2 cases en largeur / hauteur), 'big' grande (2 × 2).
+ */
 const look: Record<number, { tone: CardTone; size: CardSize }> = {
   1: { tone: 'framboise', size: 'wide' },
   2: { tone: 'blush', size: 'sm' },
   3: { tone: 'champagne', size: 'sm' },
-  4: { tone: 'bonbon', size: 'tall' },
+  4: { tone: 'bonbon', size: 'sm' },
   5: { tone: 'neige', size: 'sm' },
   6: { tone: 'sapin', size: 'sm' },
   7: { tone: 'blush', size: 'tall' },
   8: { tone: 'champagne', size: 'sm' },
-  9: { tone: 'bonbon', size: 'sm' },
+  9: { tone: 'bonbon', size: 'tall' },
   10: { tone: 'framboise', size: 'sm' },
-  11: { tone: 'neige', size: 'wide' },
-  12: { tone: 'blush', size: 'sm' },
+  11: { tone: 'neige', size: 'sm' },
+  12: { tone: 'blush', size: 'wide' },
   13: { tone: 'sapin', size: 'sm' },
-  14: { tone: 'bonbon', size: 'big' },
-  15: { tone: 'champagne', size: 'sm' },
+  14: { tone: 'bonbon', size: 'sm' },
+  15: { tone: 'champagne', size: 'big' },
   16: { tone: 'framboise', size: 'sm' },
   17: { tone: 'neige', size: 'sm' },
-  18: { tone: 'blush', size: 'tall' },
-  19: { tone: 'bonbon', size: 'sm' },
+  18: { tone: 'blush', size: 'big' },
+  19: { tone: 'bonbon', size: 'tall' },
   20: { tone: 'champagne', size: 'sm' },
   21: { tone: 'sapin', size: 'wide' },
   22: { tone: 'framboise', size: 'sm' },
