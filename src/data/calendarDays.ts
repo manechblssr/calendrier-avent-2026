@@ -50,7 +50,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
   20: {
     title: 'Petite anecdote',
     surprise: anecdote(
-      "En CE2, je crois, à l'école, on devait dire notre plat préféré. Pour faire le gars différent, j'ai dit que c'était la ratatouille…\n\nAlors qu'à l'époque, je n'aimais même pas tant que ça.",
+      "En CE2, je crois, à l'école, on devait dire notre plat préféré. Pour faire le gars différent, j'ai dit que c'était la ratatouille.\n\nAlors qu'à l'époque, je n'aimais même pas tant que ça.",
     ),
   },
   6: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-diplome-tennis.jpg', 'Petit garçon tout sourire avec son diplôme de tennis') },
