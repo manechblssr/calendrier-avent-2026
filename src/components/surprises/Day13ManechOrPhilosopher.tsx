@@ -88,7 +88,7 @@ export function Day13ManechOrPhilosopher({ onComplete }: InteractiveSurpriseProp
         initial={{ scale: kisses > 0 ? 1.5 : 1 }}
         animate={{ scale: 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-        className="absolute right-3 top-3 z-20 flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-houx shadow ring-1 ring-or/40"
+        className="absolute left-3 top-4 z-20 flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-houx shadow ring-1 ring-or/40"
         aria-live="polite"
       >
         <span aria-hidden>💋</span> {kisses} {kisses > 1 ? 'bisous dus' : 'bisou dû'}
@@ -361,32 +361,26 @@ const EMOJI_STICKERS: { emoji: string; label?: string; className: string; delay:
 ]
 
 /** Détails de « L'École d'Athènes » de Raphaël (domaine public, Wikimedia Commons). */
-const PAINTING_STICKERS = [
-  { src: 'stickers/platon.jpg', label: 'Platon', className: 'left-2 top-2 rotate-[-9deg]', delay: 0 },
-  { src: 'stickers/aristote.jpg', label: 'Aristote', className: 'left-[5.4rem] top-3 rotate-[7deg]', delay: 0.7 },
-]
+const PAINTING_STICKER = 'stickers/platon-aristote.jpg'
 
 function Stickers({ mood }: { mood: Mood }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
-      {PAINTING_STICKERS.map((s) => (
-        <motion.div
-          key={s.src}
-          initial={{ scale: 0, opacity: 0, y: -20 }}
-          animate={
-            mood === 'happy'
-              ? { scale: [1, 1.12, 1], opacity: 1, y: 0, rotate: [0, -6, 0] }
-              : { scale: 1, opacity: 1, y: 0 }
-          }
-          transition={{ delay: mood === 'idle' ? 0.15 + s.delay * 0.3 : 0, type: 'spring', stiffness: 240, damping: 12 }}
-          className={`absolute ${s.className}`}
-        >
-          <div className="philo-sticker !p-1" style={{ animationDelay: `${s.delay}s` }}>
-            <img src={s.src} alt="" className="h-[58px] w-[58px] rounded-[12px] object-cover" draggable={false} />
-            <span className="mt-0.5 block text-[9px] font-bold leading-none text-encre">{s.label}</span>
-          </div>
-        </motion.div>
-      ))}
+      <motion.div
+        initial={{ scale: 0, opacity: 0, y: -20 }}
+        animate={
+          mood === 'happy'
+            ? { scale: [1, 1.1, 1], opacity: 1, y: 0, rotate: [0, -5, 0] }
+            : { scale: 1, opacity: 1, y: 0 }
+        }
+        transition={{ delay: mood === 'idle' ? 0.15 : 0, type: 'spring', stiffness: 240, damping: 12 }}
+        className="absolute right-2 top-2 rotate-[5deg]"
+      >
+        <div className="philo-sticker !p-1">
+          <img src={PAINTING_STICKER} alt="" className="h-[74px] w-[132px] rounded-[12px] object-cover" draggable={false} />
+          <span className="mt-0.5 block text-[9px] font-bold leading-none text-encre">Platon & Aristote</span>
+        </div>
+      </motion.div>
       {EMOJI_STICKERS.map((s) => (
         <motion.div
           key={s.emoji}
