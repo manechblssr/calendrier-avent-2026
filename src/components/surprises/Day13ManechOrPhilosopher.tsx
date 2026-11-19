@@ -361,27 +361,48 @@ const EMOJI_STICKERS: { emoji: string; label?: string; className: string; delay:
 ]
 
 /** Détails de « L'École d'Athènes » de Raphaël (domaine public, Wikimedia Commons). */
-const PAINTING_STICKER = 'stickers/platon-aristote.webp'
+const PLATON_SRC = 'stickers/platon.webp'
+const ARISTOTE_SRC = 'stickers/aristote.webp'
 
 function Stickers({ mood }: { mood: Mood }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+      {/* Platon et Aristote, détourés avec un contour blanc ; chacun bouge à son rythme */}
       <motion.div
-        initial={{ scale: 0, opacity: 0, y: -20 }}
-        animate={
-          mood === 'happy'
-            ? { scale: [1, 1.1, 1], opacity: 1, y: 0, rotate: [0, -5, 0] }
-            : { scale: 1, opacity: 1, y: 0 }
-        }
-        transition={{ delay: mood === 'idle' ? 0.15 : 0, type: 'spring', stiffness: 240, damping: 12 }}
-        className="absolute right-1 top-2"
+        initial={{ scale: 0, opacity: 0, y: -24 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        transition={{ delay: 0.15, type: 'spring', stiffness: 220, damping: 13 }}
+        className="absolute right-1 top-1 h-[140px] w-[109px]"
       >
-        {/* Détourés en entier, sans cadre : ils flottent doucement */}
-        <img
-          src={PAINTING_STICKER}
+        <motion.img
+          src={PLATON_SRC}
           alt=""
           draggable={false}
-          className="philo-cutout h-[132px] w-auto"
+          className="philo-figure philo-plato absolute inset-0 h-full w-full"
+          animate={
+            mood === 'happy'
+              ? { y: [0, -14, 0, -6, 0] }
+              : mood === 'kiss'
+                ? { rotate: [0, 7, 7, 0], x: [0, 4, 4, 0] }
+                : { y: 0, rotate: 0, x: 0 }
+          }
+          transition={{ duration: mood === 'kiss' ? 1.4 : 0.7, ease: 'easeInOut' }}
+          style={{ transformOrigin: '30% 100%' }}
+        />
+        <motion.img
+          src={ARISTOTE_SRC}
+          alt=""
+          draggable={false}
+          className="philo-figure philo-aristote absolute inset-0 h-full w-full"
+          animate={
+            mood === 'happy'
+              ? { y: [0, -6, 0, -14, 0] }
+              : mood === 'kiss'
+                ? { rotate: [0, -7, -7, 0], x: [0, -4, -4, 0] }
+                : { y: 0, rotate: 0, x: 0 }
+          }
+          transition={{ duration: mood === 'kiss' ? 1.4 : 0.7, ease: 'easeInOut', delay: mood === 'happy' ? 0.08 : 0 }}
+          style={{ transformOrigin: '70% 100%' }}
         />
       </motion.div>
       {EMOJI_STICKERS.map((s) => (
