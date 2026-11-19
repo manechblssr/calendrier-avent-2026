@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { InteractiveComponentId } from '../../types/calendar'
 import { Day1KissChallenge } from './Day1KissChallenge'
+import { Day13ManechOrPhilosopher } from './Day13ManechOrPhilosopher'
 import { Day18PrideAndPrejudice } from './Day18PrideAndPrejudice'
 
 /** Props communes à toutes les surprises interactives. */
@@ -15,4 +16,5 @@ export interface InteractiveSurpriseProps {
 export const interactiveRegistry: Record<InteractiveComponentId, ComponentType<InteractiveSurpriseProps>> = {
   'kiss-challenge': Day1KissChallenge,
   'pride-and-prejudice': Day18PrideAndPrejudice,
+  'manech-or-philosopher': Day13ManechOrPhilosopher,
 }

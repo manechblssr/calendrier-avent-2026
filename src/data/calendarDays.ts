@@ -56,6 +56,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
   6: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-diplome-tennis.jpg', 'Petit garçon tout sourire avec son diplôme de tennis') },
   17: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-piscine.jpg', 'Petit garçon au bord de la piscine avec ses brassards verts') },
   23: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-smileys.jpg', 'Petit garçon devant une assiette de pommes de terre smileys') },
+  13: { title: 'Manech ou philosophe ?', surprise: { type: 'interactive', component: 'manech-or-philosopher' } },
   18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
 
