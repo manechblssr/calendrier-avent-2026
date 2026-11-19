@@ -634,3 +634,7 @@ button {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-5px) rotate(3deg); }
 }
+.philo-cutout {
+  filter: drop-shadow(0 6px 8px rgba(90, 34, 54, 0.28));
+  animation: sticker-float 4.2s ease-in-out infinite;
+}

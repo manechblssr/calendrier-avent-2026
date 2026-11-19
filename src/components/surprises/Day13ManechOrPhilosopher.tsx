@@ -79,7 +79,7 @@ export function Day13ManechOrPhilosopher({ onComplete }: InteractiveSurpriseProp
   const lastCorrect = answers.length > 0 ? answers[answers.length - 1].correct : null
 
   return (
-    <div className="philo-stage relative mx-auto max-w-md overflow-hidden rounded-3xl px-4 pb-24 pt-[5.6rem] text-center">
+    <div className="philo-stage relative mx-auto max-w-md overflow-hidden rounded-3xl px-4 pb-24 pt-[8.6rem] text-center">
       <Stickers mood={picked ? (lastCorrect ? 'happy' : 'kiss') : 'idle'} />
 
       {/* Compteur de bisous */}
@@ -361,7 +361,7 @@ const EMOJI_STICKERS: { emoji: string; label?: string; className: string; delay:
 ]
 
 /** Détails de « L'École d'Athènes » de Raphaël (domaine public, Wikimedia Commons). */
-const PAINTING_STICKER = 'stickers/platon-aristote.jpg'
+const PAINTING_STICKER = 'stickers/platon-aristote.webp'
 
 function Stickers({ mood }: { mood: Mood }) {
   return (
@@ -374,12 +374,15 @@ function Stickers({ mood }: { mood: Mood }) {
             : { scale: 1, opacity: 1, y: 0 }
         }
         transition={{ delay: mood === 'idle' ? 0.15 : 0, type: 'spring', stiffness: 240, damping: 12 }}
-        className="absolute right-2 top-2 rotate-[5deg]"
+        className="absolute right-1 top-2"
       >
-        <div className="philo-sticker !p-1">
-          <img src={PAINTING_STICKER} alt="" className="h-[74px] w-[132px] rounded-[12px] object-cover" draggable={false} />
-          <span className="mt-0.5 block text-[9px] font-bold leading-none text-encre">Platon & Aristote</span>
-        </div>
+        {/* Détourés en entier, sans cadre : ils flottent doucement */}
+        <img
+          src={PAINTING_STICKER}
+          alt=""
+          draggable={false}
+          className="philo-cutout h-[132px] w-auto"
+        />
       </motion.div>
       {EMOJI_STICKERS.map((s) => (
         <motion.div
