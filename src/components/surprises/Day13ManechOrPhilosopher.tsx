@@ -79,7 +79,7 @@ export function Day13ManechOrPhilosopher({ onComplete }: InteractiveSurpriseProp
   const lastCorrect = answers.length > 0 ? answers[answers.length - 1].correct : null
 
   return (
-    <div className="philo-stage relative mx-auto max-w-md overflow-hidden rounded-3xl px-4 pb-24 pt-16 text-center">
+    <div className="philo-stage relative mx-auto max-w-md overflow-hidden rounded-3xl px-4 pb-24 pt-[5.6rem] text-center">
       <Stickers mood={picked ? (lastCorrect ? 'happy' : 'kiss') : 'idle'} />
 
       {/* Compteur de bisous */}
@@ -299,6 +299,7 @@ function Recap({ answers, kisses, onReplay }: { answers: Answer[]; kisses: numbe
       >
         <RotateCcw className="h-4 w-4" aria-hidden /> Rejouer
       </button>
+      <p className="mt-3 text-[10px] text-encre-doux">Platon et Aristote : détail de « L'École d'Athènes », Raphaël (1509-1511)</p>
     </motion.div>
   )
 }
@@ -354,16 +355,38 @@ function PhilosopherBust({ mood }: { mood: Mood }) {
 }
 
 const EMOJI_STICKERS: { emoji: string; label?: string; className: string; delay: number }[] = [
-  { emoji: '☝️', label: 'Platon', className: 'left-1 top-2 rotate-[-10deg]', delay: 0 },
-  { emoji: '✋', label: 'Aristote', className: 'left-[4.6rem] top-1 rotate-[8deg]', delay: 0.6 },
   { emoji: '🦉', className: 'right-1 bottom-3 rotate-[10deg]', delay: 1.1 },
   { emoji: '📜', className: 'left-[40%] bottom-5 rotate-[-14deg]', delay: 1.6 },
   { emoji: '🏺', className: 'right-[4.6rem] bottom-3 rotate-[12deg]', delay: 0.9 },
 ]
 
+/** Détails de « L'École d'Athènes » de Raphaël (domaine public, Wikimedia Commons). */
+const PAINTING_STICKERS = [
+  { src: 'stickers/platon.jpg', label: 'Platon', className: 'left-2 top-2 rotate-[-9deg]', delay: 0 },
+  { src: 'stickers/aristote.jpg', label: 'Aristote', className: 'left-[5.4rem] top-3 rotate-[7deg]', delay: 0.7 },
+]
+
 function Stickers({ mood }: { mood: Mood }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+      {PAINTING_STICKERS.map((s) => (
+        <motion.div
+          key={s.src}
+          initial={{ scale: 0, opacity: 0, y: -20 }}
+          animate={
+            mood === 'happy'
+              ? { scale: [1, 1.12, 1], opacity: 1, y: 0, rotate: [0, -6, 0] }
+              : { scale: 1, opacity: 1, y: 0 }
+          }
+          transition={{ delay: mood === 'idle' ? 0.15 + s.delay * 0.3 : 0, type: 'spring', stiffness: 240, damping: 12 }}
+          className={`absolute ${s.className}`}
+        >
+          <div className="philo-sticker !p-1" style={{ animationDelay: `${s.delay}s` }}>
+            <img src={s.src} alt="" className="h-[58px] w-[58px] rounded-[12px] object-cover" draggable={false} />
+            <span className="mt-0.5 block text-[9px] font-bold leading-none text-encre">{s.label}</span>
+          </div>
+        </motion.div>
+      ))}
       {EMOJI_STICKERS.map((s) => (
         <motion.div
           key={s.emoji}
