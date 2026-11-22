@@ -71,7 +71,7 @@ const QUESTIONS: Question[] = [
     question: 'Combien de fois Manech pense-t-il à son amoureuse (toi) en moyenne dans une journée ?',
     choices: ['87 fois', '1 ou 2 fois, je ne sais plus trop', "Il préfère ne penser à rien d'autre qu'à sa femme"],
     answer: 0,
-    reveal: "J'ai compté sur une journée lambda… et je pense que j'en ai raté, des moments où je pense à toi.",
+    reveal: "J'ai compté sur une journée lambda et je pense que j'en ai raté des moments où je pense à toi.",
   },
   {
     kind: 'open',
@@ -90,7 +90,8 @@ export function Day22ManechQuiz({ onComplete }: InteractiveSurpriseProps) {
   const done = step >= QUESTIONS.length
   const total = mistakes + (thoughts ?? 0)
 
-  const next = () => setStep((s) => s + 1)
+  /** Passe à la question suivante une seule fois, même en cas de double toucher. */
+  const nextFrom = (from: number) => setStep((s) => (s === from ? from + 1 : s))
 
   const finish = (n: number) => {
     setThoughts(n)
@@ -145,7 +146,7 @@ export function Day22ManechQuiz({ onComplete }: InteractiveSurpriseProps) {
               q={QUESTIONS[step]}
               number={step + 1}
               onMistake={() => setMistakes((m) => m + 1)}
-              onNext={next}
+              onNext={() => nextFrom(step)}
               onOpenAnswer={finish}
             />
           </motion.div>
@@ -332,7 +333,7 @@ function OpenChoices({ onAnswer }: { onAnswer: (n: number) => void }) {
   return (
     <div className="mt-5">
       <p className="mb-3 text-sm text-encre-doux">
-        Pas de bonne réponse ici : c'est toi qui décides. Chaque pensée = un bisou de plus.
+        Pas de bonne réponse ici : c'est toi qui décides.
       </p>
       <div className="grid gap-2.5">
         {[
@@ -372,10 +373,11 @@ function OpenChoices({ onAnswer }: { onAnswer: (n: number) => void }) {
           </label>
           <input
             id="quiz22-count"
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={0}
-            max={99999}
+            pattern="[0-9]*"
+            autoComplete="off"
+            maxLength={5}
             placeholder="Nombre"
             value={custom}
             onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, '').slice(0, 5))}
@@ -406,8 +408,17 @@ function Recap({ mistakes, thoughts, onReplay }: { mistakes: number; thoughts: n
       transition={{ type: 'spring', stiffness: 200, damping: 16 }}
       className="relative z-10"
     >
-      <ManechAvatar mood="love" size={96} />
-      <h3 className="mt-2 font-script text-5xl leading-tight text-framboise">Bilan des bisous</h3>
+      <ManechAvatar mood="love" size={84} />
+      <motion.p
+        initial={{ scale: 0.3, opacity: 0, rotate: -6 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ delay: 0.2, type: 'spring', stiffness: 320, damping: 11 }}
+        className="quiz22-bubble mx-auto mt-3 max-w-xs rounded-2xl px-4 py-3 font-serif text-lg font-bold italic leading-snug text-houx"
+      >
+        <span className="block font-script text-4xl not-italic text-framboise">Et bim !</span>
+        À chaque fois que tu as pensé à moi, tu me dois un bisou 💋
+      </motion.p>
+      <h3 className="mt-4 font-script text-5xl leading-tight text-framboise">Bilan des bisous</h3>
 
       <div className="quiz22-card mt-3 rounded-2xl px-4 py-5">
         <p className="text-sm font-semibold text-encre-doux">Tu me dois au total</p>
@@ -487,7 +498,7 @@ function ManechAvatar({ mood, size = 84 }: { mood: AvatarMood; size?: number }) 
   return (
     <motion.div
       className="relative mx-auto"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: imageOk ? size * 1.5 : size }}
       animate={
         mood === 'angry'
           ? { x: [0, -3, 3, -3, 3, 0], rotate: [0, -3, 3, -2, 2, 0] }
@@ -533,7 +544,7 @@ function SpeechBubble({ text }: { text: string }) {
   return (
     <div className="flex items-end gap-2 text-left">
       <div className="shrink-0">
-        <ManechAvatar mood="love" size={58} />
+        <ManechAvatar mood="love" size={64} />
       </div>
       <motion.div
         initial={{ scale: 0.6, opacity: 0, originX: 0, originY: 1 }}
@@ -551,11 +562,16 @@ function SpeechBubble({ text }: { text: string }) {
 function DialogueBox({ lines, onEnd }: { lines: string[]; onEnd: () => void }) {
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState(false)
+  const ended = useRef(false)
   const last = index === lines.length - 1
 
   const advance = () => {
+    if (ended.current) return // un double toucher ne doit pas sauter de question
     if (!typed) return setTyped(true) // premier toucher : affiche toute la réplique
-    if (last) return onEnd()
+    if (last) {
+      ended.current = true
+      return onEnd()
+    }
     setIndex((i) => i + 1)
     setTyped(false)
   }
@@ -567,7 +583,7 @@ function DialogueBox({ lines, onEnd }: { lines: string[]; onEnd: () => void }) {
         animate={{ y: 0, opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 11 }}
       >
-        <ManechAvatar mood={last ? 'love' : 'angry'} size={110} />
+        <ManechAvatar mood={last ? 'love' : 'angry'} size={100} />
       </motion.div>
 
       <motion.button

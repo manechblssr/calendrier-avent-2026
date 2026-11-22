@@ -25,6 +25,13 @@ const anecdote = (body: string): Surprise => ({
   signature: 'Ton mimi',
 })
 
+/** Petit mot d'amour, signé « Ton mimi ». */
+const loveWord = (body: string): Surprise => ({
+  type: 'love-note',
+  body,
+  signature: 'Ton mimi',
+})
+
 /** Surprises par jour. Les jours absents affichent « Surprise du jour N en préparation… ». */
 const content: Partial<Record<number, { title?: string; surprise: Surprise }>> = {
   1: { title: 'Le gros bisou baveux', surprise: { type: 'interactive', component: 'kiss-challenge' } },
@@ -57,6 +64,28 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
   17: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-piscine.jpg', 'Petit garçon au bord de la piscine avec ses brassards verts') },
   23: { title: 'Manech tout petit (5 ans)', surprise: childhoodPhoto('enfance-smileys.jpg', 'Petit garçon devant une assiette de pommes de terre smileys') },
   13: { title: 'Manech ou philosophe ?', surprise: { type: 'interactive', component: 'manech-or-philosopher' } },
+  4: {
+    title: "Petit mot d'amour",
+    surprise: loveWord(
+      "J'aime trop parler de toi à mes amis et à ma famille.\n\nEt quand j'avais tes clés, j'étais trop fier et trop content de les montrer à tout le monde.",
+    ),
+  },
+  10: {
+    title: "Petit mot d'amour",
+    surprise: loveWord(
+      "Je suis toujours heureux de te voir.\n\nAlors j'imagine même pas quand on se verra matin et soir, et les midis pendant nos pauses déjeuner quand on travaillera.",
+    ),
+  },
+  14: {
+    title: "Petit mot d'amour",
+    surprise: loveWord(
+      "Parfois, quand je pense à toi, je me dis que j'ai vraiment de la chance d'être ton amoureux.\n\nEt que je ne céderai jamais ma place, car je ne pourrai jamais trouver une personne comme toi, aussi vaste que soit le monde.",
+    ),
+  },
+  16: {
+    title: "Petit mot d'amour",
+    surprise: loveWord('Tu me donnes tellement envie de me surpasser, de me donner à fond et de réussir.'),
+  },
   22: { title: 'Le grand quiz de Manech', surprise: { type: 'interactive', component: 'manech-quiz' } },
   18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
