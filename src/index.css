@@ -648,3 +648,56 @@ button {
   0%, 100% { translate: 0 0; rotate: 2deg; }
   50% { translate: 0 -2px; rotate: -2.5deg; }
 }
+
+/* ─── Case 22 : le grand quiz de Manech ───────────────────── */
+.quiz22-stage {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.95), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(255, 133, 162, 0.25), transparent 55%),
+    linear-gradient(165deg, #fff7f9, #ffe6ee 55%, #fbe3d8);
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, 0.4);
+}
+.quiz22-card {
+  background: linear-gradient(170deg, #fffdf9, #fff3f6);
+  box-shadow: 0 14px 30px -18px rgba(90, 34, 54, 0.55), inset 0 0 0 1.5px rgba(224, 191, 184, 0.9);
+}
+.quiz22-choice {
+  background: linear-gradient(135deg, #ffffff, #fff0f5);
+  color: var(--color-encre);
+  box-shadow: 0 6px 14px -10px rgba(90, 34, 54, 0.6), inset 0 0 0 1.5px rgba(255, 133, 162, 0.45);
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.quiz22-choice:disabled { cursor: default; }
+.quiz22-right {
+  background: linear-gradient(135deg, #e9f6ef, #c8ead7);
+  box-shadow: 0 0 0 2px #2f5d50, 0 10px 22px -10px rgba(47, 93, 80, 0.7);
+}
+.quiz22-wrong {
+  background: linear-gradient(135deg, #f5f0f1, #ece3e5);
+  color: rgba(90, 34, 54, 0.5);
+  text-decoration: line-through;
+  text-decoration-color: rgba(231, 84, 128, 0.7);
+}
+.quiz22-bubble {
+  background: #fff;
+  box-shadow: 0 10px 22px -14px rgba(90, 34, 54, 0.6), inset 0 0 0 1.5px rgba(212, 175, 55, 0.45);
+}
+/* Boîte de dialogue façon RPG */
+.quiz22-dialogue {
+  background: linear-gradient(160deg, #5a2236, #3c1424);
+  box-shadow: 0 0 0 3px #f7e7ce, 0 0 0 5px #b8862b, 0 16px 30px -12px rgba(40, 10, 25, 0.7);
+}
+.quiz22-next { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.quiz22-manech { filter: drop-shadow(0 6px 8px rgba(90, 34, 54, 0.35)); }
+.quiz22-heart {
+  position: absolute;
+  bottom: -24px;
+  color: rgba(231, 84, 128, 0.35);
+  animation: heart-rise linear infinite;
+}
+@keyframes heart-rise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-640px) rotate(25deg); opacity: 0; }
+}
