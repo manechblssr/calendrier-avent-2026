@@ -3,37 +3,37 @@ import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 /** Les 30 choses qui font penser à elle (texte de Manech). */
-const THINGS: { emoji: string; text: string }[] = [
-  { emoji: '☀️', text: 'Le soleil' },
-  { emoji: '🌼', text: 'La marguerite' },
-  { emoji: '🎮', text: 'Shelly dans Brawl Stars' },
-  { emoji: '📱', text: 'Le mode clair du téléphone' },
-  { emoji: '🖊️', text: 'Le stylo Bic' },
-  { emoji: '😊', text: 'Le sourire' },
-  { emoji: '🚆', text: 'Le RER' },
-  { emoji: '🚉', text: 'Le Vésinet-Centre' },
-  { emoji: '🏛️', text: 'Le Marais / place des Vosges' },
-  { emoji: '🍫', text: 'Les gâteaux Milka' },
-  { emoji: '🏕️', text: 'Le BAFA (of course)' },
-  { emoji: '🧥', text: 'Un manteau' },
-  { emoji: '🔊', text: 'Une enceinte JBL' },
-  { emoji: '🤖', text: 'ChatGPT' },
-  { emoji: '🏮', text: 'La Chine' },
-  { emoji: '🥕', text: 'Quand ma sœur égorge sans pitié des carottes' },
-  { emoji: '🧶', text: 'Les gilets fins à boutons' },
-  { emoji: '🍖', text: 'Le jambon' },
-  { emoji: '🏆', text: "Quand j'accomplis quelque chose" },
-  { emoji: '🎨', text: 'Peindre' },
-  { emoji: '🪑', text: 'Un banc' },
-  { emoji: '🏰', text: 'Saint-Germain-en-Laye' },
-  { emoji: '💛', text: 'La marguerita' },
-  { emoji: '💗', text: 'Le 18' },
-  { emoji: '💗', text: 'Le 15' },
-  { emoji: '👕', text: "Les pulls que je t'ai prêtés" },
-  { emoji: '🛋️', text: 'Un plaid' },
-  { emoji: '🎬', text: 'Théo James' },
-  { emoji: '📺', text: 'Lolirock / Carmen / Barbie' },
-  { emoji: '🌊', text: 'La Normandie (Hauteville, Coutainville…)' },
+const THINGS: { text: string }[] = [
+  { text: 'Le soleil' },
+  { text: 'La marguerite' },
+  { text: 'Shelly dans Brawl Stars' },
+  { text: 'Le mode clair du téléphone' },
+  { text: 'Le stylo Bic' },
+  { text: 'Le sourire' },
+  { text: 'Le RER' },
+  { text: 'Le Vésinet-Centre' },
+  { text: 'Le Marais / place des Vosges' },
+  { text: 'Les gâteaux Milka' },
+  { text: 'Le BAFA (of course)' },
+  { text: 'Un manteau' },
+  { text: 'Une enceinte JBL' },
+  { text: 'ChatGPT' },
+  { text: 'La Chine' },
+  { text: 'Quand ma sœur égorge sans pitié des carottes' },
+  { text: 'Les gilets fins à boutons' },
+  { text: 'Le jambon' },
+  { text: "Quand j'accomplis quelque chose" },
+  { text: 'Peindre' },
+  { text: 'Un banc' },
+  { text: 'Saint-Germain-en-Laye' },
+  { text: 'La marguerita' },
+  { text: 'Le 18' },
+  { text: 'Le 15' },
+  { text: "Les pulls que je t'ai prêtés" },
+  { text: 'Un plaid' },
+  { text: 'Théo James' },
+  { text: 'Lolirock / Carmen / Barbie' },
+  { text: 'La Normandie (Hauteville, Coutainville…)' },
 ]
 
 /**
@@ -86,14 +86,6 @@ export function Day7ThirtyThings({ onComplete }: InteractiveSurpriseProps) {
                 className="flex min-h-11 w-full items-center gap-2.5 py-1.5 text-left"
               >
                 <span className="absolute -left-10 w-7 text-right font-serif text-sm font-bold italic text-or">{i + 1}</span>
-                <motion.span
-                  className="grid h-8 w-8 shrink-0 place-items-center text-xl"
-                  animate={on ? { scale: [1, 1.5, 1], rotate: [0, -15, 0] } : { scale: 1 }}
-                  transition={{ duration: 0.45 }}
-                  aria-hidden
-                >
-                  {t.emoji}
-                </motion.span>
                 <span className="flex-1 font-serif text-[1.02rem] leading-snug text-encre">{t.text}</span>
                 <motion.span
                   initial={false}
