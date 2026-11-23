@@ -87,6 +87,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
     surprise: loveWord('Tu me donnes tellement envie de me surpasser, de me donner à fond et de réussir.'),
   },
   5: { title: 'Un cadeau à déballer', surprise: { type: 'interactive', component: 'painting-gift' } },
+  7: { title: 'Ce qui me fait penser à toi', surprise: { type: 'interactive', component: 'thirty-things' } },
   22: { title: 'Le grand quiz de Manech', surprise: { type: 'interactive', component: 'manech-quiz' } },
   18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }

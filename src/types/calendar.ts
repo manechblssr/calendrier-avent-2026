@@ -80,7 +80,7 @@ export interface InteractiveSurprise {
   component: InteractiveComponentId
 }
 
-export type InteractiveComponentId = 'kiss-challenge' | 'pride-and-prejudice' | 'manech-or-philosopher' | 'manech-quiz' | 'painting-gift'
+export type InteractiveComponentId = 'kiss-challenge' | 'pride-and-prejudice' | 'manech-or-philosopher' | 'manech-quiz' | 'painting-gift' | 'thirty-things'
 
 export interface PlaceholderSurprise {
   type: 'placeholder'
