@@ -779,9 +779,9 @@ button {
     linear-gradient(170deg, #fff7fa, #ffe3ec 60%, #fbe2d6);
   box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, 0.4);
 }
-/* Fond blanc des photos produit fondu dans le décor */
-.pompote-img { mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; }
-.pompote-mystery { mix-blend-mode: normal; filter: drop-shadow(0 10px 16px rgba(20, 5, 15, 0.45)); }
+/* Boîtes détourées (fond transparent) */
+.pompote-img { user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 10px 14px rgba(90, 34, 54, 0.35)); }
+.pompote-mystery { filter: drop-shadow(0 10px 16px rgba(20, 5, 15, 0.45)); }
 .pompote-podium {
   background: radial-gradient(closest-side, rgba(212, 175, 55, 0.55), rgba(231, 84, 128, 0.25) 60%, transparent);
   filter: blur(2px);
