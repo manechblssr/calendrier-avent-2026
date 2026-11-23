@@ -1,0 +1,158 @@
+import { useState } from 'react'
+import { AnimatePresence, motion, useAnimate } from 'motion/react'
+import { burstHearts } from '../../utils/effects'
+import { prefersReducedMotion } from '../../utils/motionPreference'
+import type { InteractiveSurpriseProps } from './interactiveRegistry'
+
+const PAINTING_SRC = 'photos/tableau-manech-3-ans.jpg'
+const PAINTING_TITLE = 'Manech 3 ans'
+
+type Phase = 'wrapped' | 'waiting' | 'unwrapping' | 'revealed'
+
+const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
+
+/**
+ * Case 5 : un cadeau emballé qui tremble.
+ * « Attendre qu'on se voie » → il reste emballé ; « Ouvrir maintenant » →
+ * déballage, puis le tableau « Manech 3 ans » surgit dans son cadre doré.
+ */
+export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpriseProps) {
+  const [phase, setPhase] = useState<Phase>(completedAt ? 'revealed' : 'wrapped')
+  const [animateReveal, setAnimateReveal] = useState(false)
+  const [scope, animate] = useAnimate<HTMLDivElement>()
+
+  const unwrap = async () => {
+    if (phase === 'unwrapping') return
+    setPhase('unwrapping')
+    if (!prefersReducedMotion()) {
+      await wait(30)
+      // Le nœud s'envole, les rubans glissent, le couvercle saute, le papier se déchire
+      await animate('.gift-bow', { y: -170, rotate: 240, scale: 0.6, opacity: 0 }, { duration: 0.7, ease: [0.4, 0, 0.6, 1] })
+      await Promise.all([
+        animate('.gift-ribbon-v', { scaleY: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
+        animate('.gift-ribbon-h', { scaleX: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
+      ])
+      await animate('.gift-lid', { y: -140, rotate: -28, opacity: 0 }, { duration: 0.55, ease: [0.3, 0.8, 0.4, 1] })
+      void animate('.gift-flash', { opacity: [0, 1, 0], scale: [0.4, 2.4] }, { duration: 0.7 })
+      await Promise.all([
+        animate('.gift-left', { x: -200, y: 60, rotate: -45, opacity: 0 }, { duration: 0.65, ease: 'easeIn' }),
+        animate('.gift-right', { x: 200, y: 60, rotate: 45, opacity: 0 }, { duration: 0.65, ease: 'easeIn' }),
+      ])
+    }
+    setAnimateReveal(true)
+    setPhase('revealed')
+    onComplete()
+    burstHearts({ x: 0.5, y: 0.45 })
+    window.setTimeout(() => burstHearts({ x: 0.5, y: 0.35 }), 900)
+  }
+
+  return (
+    <div className="relative mx-auto max-w-md text-center">
+      <AnimatePresence mode="wait">
+        {phase !== 'revealed' ? (
+          <motion.div key="gift" exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            <p className="text-encre-doux">
+              {phase === 'waiting'
+                ? "D'accord, on l'ouvrira ensemble. Il t'attend sagement… enfin, presque."
+                : "Un cadeau t'attend. Tu l'ouvres maintenant, ou on attend de se voir ?"}
+            </p>
+
+            {/* Le cadeau */}
+            <div ref={scope} className="relative mx-auto mt-6 h-[250px] w-[230px]">
+              <div className={`gift-wrap absolute inset-0 ${phase === 'unwrapping' ? '' : 'gift-shake'}`}>
+                <div className="gift-flash pointer-events-none absolute left-1/2 top-1/2 -ml-[120px] -mt-[120px] h-[240px] w-[240px] rounded-full" style={{ opacity: 0 }} />
+                <div className="gift-left gift-paper absolute bottom-0 left-0 h-[72%] w-1/2 rounded-l-xl" />
+                <div className="gift-right gift-paper absolute bottom-0 right-0 h-[72%] w-1/2 rounded-r-xl" />
+                <span className="gift-ribbon-v gift-ribbon absolute bottom-0 left-1/2 -ml-[15px] h-[72%] w-[30px]" />
+                <span className="gift-ribbon-h gift-ribbon absolute bottom-[30%] left-0 h-[28px] w-full" />
+                <div className="gift-lid gift-paper absolute left-[-10px] right-[-10px] top-[18%] h-[16%] rounded-lg">
+                  <span className="gift-ribbon absolute left-1/2 top-0 -ml-[15px] h-full w-[30px]" />
+                </div>
+                <svg viewBox="0 0 120 70" className="gift-bow absolute left-1/2 top-[1%] -ml-[62px] w-[124px]" aria-hidden>
+                  <path d="M60 46C46 16 12 6 8 24c-4 17 22 24 52 22zM60 46C74 16 108 6 112 24c4 17-22 24-52 22z" fill="#e0b54a" stroke="#9a7420" strokeWidth="2" />
+                  <path d="M56 46l-14 22 10-3 6 6zM64 46l14 22-10-3-6 6z" fill="#d4a63a" stroke="#9a7420" strokeWidth="1.5" />
+                  <ellipse cx="60" cy="46" rx="10" ry="8" fill="#f0cc6a" stroke="#9a7420" strokeWidth="2" />
+                  <path d="M20 18c10 0 22 8 30 20M100 18c-10 0-22 8-30 20" stroke="rgba(255,255,255,.7)" strokeWidth="3" fill="none" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Les deux choix */}
+            {phase !== 'unwrapping' && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="mt-6 grid gap-3"
+              >
+                <motion.button
+                  type="button"
+                  onClick={unwrap}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative min-h-14 overflow-hidden rounded-full bg-gradient-to-r from-bonbon via-framboise to-houx px-6 py-3 font-bold text-white shadow-[0_10px_24px_-8px_rgba(231,84,128,0.8)] ring-2 ring-or/70"
+                >
+                  <span className="relative z-10">{phase === 'waiting' ? 'Finalement, je l’ouvre' : 'Ouvrir maintenant'}</span>
+                  <span className="kiss-shine" aria-hidden />
+                </motion.button>
+                {phase === 'wrapped' && (
+                  <button
+                    type="button"
+                    onClick={() => setPhase('waiting')}
+                    className="min-h-12 rounded-full border-2 border-or/60 bg-white/80 px-6 py-2.5 font-bold text-encre-doux"
+                  >
+                    Attendre qu'on se voie
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </motion.div>
+        ) : (
+          <motion.div key="painting" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <Painting animated={animateReveal} />
+            <motion.p
+              initial={animateReveal ? { opacity: 0, y: 10 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: animateReveal ? 2.6 : 0 }}
+              className="mt-6 font-serif text-lg italic text-houx"
+            >
+              Un petit bout de moi, rien que pour toi.
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/** Le tableau dans son cadre doré : il surgit, s'agite, rebondit puis se pose au centre. */
+function Painting({ animated }: { animated: boolean }) {
+  const reduced = prefersReducedMotion()
+  const dynamic = animated && !reduced
+  return (
+    <motion.figure
+      className="mx-auto w-[78%] max-w-[280px]"
+      initial={dynamic ? { scale: 0.2, rotate: -30, y: 80, opacity: 0 } : animated ? { opacity: 0 } : false}
+      animate={
+        dynamic
+          ? {
+              scale: [0.2, 1.18, 0.9, 1.06, 0.97, 1.02, 1],
+              rotate: [-30, 16, -12, 8, -5, 2, 0],
+              y: [80, -46, 14, -22, 6, -6, 0],
+              x: [0, 0, -10, 10, -6, 3, 0],
+              opacity: [0, 1, 1, 1, 1, 1, 1],
+            }
+          : { opacity: 1 }
+      }
+      transition={dynamic ? { duration: 2.3, times: [0, 0.22, 0.4, 0.56, 0.72, 0.86, 1], ease: 'easeOut' } : { duration: 0.4 }}
+    >
+      <div className="painting-frame">
+        <div className="painting-mat">
+          <img src={PAINTING_SRC} alt={`Tableau « ${PAINTING_TITLE} »`} className="block h-auto w-full" />
+        </div>
+      </div>
+      <figcaption className="painting-plaque mx-auto mt-4 inline-block rounded-md px-4 py-1.5 font-serif text-base font-bold italic">
+        {PAINTING_TITLE}
+      </figcaption>
+    </motion.figure>
+  )
+}

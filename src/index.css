@@ -701,3 +701,64 @@ button {
   10% { opacity: 1; }
   100% { transform: translateY(-640px) rotate(25deg); opacity: 0; }
 }
+
+/* ─── Case 5 : le cadeau et le tableau ────────────────────── */
+.gift-paper {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.5), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    linear-gradient(155deg, #ff9ab5, #e75480 70%, #c93a68);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 12px 24px -12px rgba(120, 20, 60, 0.6);
+}
+.gift-lid {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    linear-gradient(180deg, #ffb0c5, #ef6f97);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 6px 10px -4px rgba(120, 20, 60, 0.45);
+}
+.gift-ribbon {
+  background:
+    linear-gradient(90deg, rgba(122, 90, 28, 0.4), transparent 25%, rgba(255, 248, 225, 0.9) 50%, transparent 75%, rgba(122, 90, 28, 0.4)),
+    linear-gradient(#f0d488, #c99a3a);
+}
+.gift-ribbon-h {
+  background:
+    linear-gradient(180deg, rgba(122, 90, 28, 0.4), transparent 25%, rgba(255, 248, 225, 0.9) 50%, transparent 75%, rgba(122, 90, 28, 0.4)),
+    linear-gradient(90deg, #f0d488, #c99a3a);
+}
+.gift-bow { filter: drop-shadow(0 4px 4px rgba(90, 34, 54, 0.35)); }
+.gift-flash { background: radial-gradient(circle, #fff 0%, rgba(255, 236, 190, 0.85) 35%, transparent 70%); }
+.gift-shake { animation: gift-shake 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes gift-shake {
+  0%, 55%, 100% { transform: rotate(0) scale(1); }
+  60% { transform: rotate(-5deg) scale(1.03, 0.97); }
+  66% { transform: rotate(5deg) scale(0.98, 1.03); }
+  72% { transform: rotate(-4deg); }
+  78% { transform: rotate(3deg) translateY(-4px); }
+  84% { transform: rotate(-1.5deg); }
+  90% { transform: rotate(0.5deg); }
+}
+
+/* Cadre doré du tableau */
+.painting-frame {
+  padding: 14px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, #f7e7ce 0%, #c99a3a 18%, #fff3cf 34%, #b8862b 52%, #f0d488 70%, #8f6a1e 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 248, 225, 0.8),
+    inset 0 0 0 6px rgba(143, 106, 30, 0.55),
+    inset 0 0 12px 8px rgba(90, 60, 10, 0.35),
+    0 22px 40px -18px rgba(60, 20, 30, 0.75);
+}
+.painting-mat {
+  padding: 6px;
+  background: #f6efe2;
+  box-shadow: inset 0 0 6px rgba(90, 60, 10, 0.45);
+}
+.painting-plaque {
+  color: #4a3510;
+  background: linear-gradient(180deg, #f7e2a6, #d4af37 55%, #b8902e);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 10px -4px rgba(60, 40, 5, 0.6);
+  letter-spacing: 0.02em;
+}
