@@ -109,14 +109,6 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
         ) : (
           <motion.div key="painting" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <Painting animated={animateReveal} />
-            <motion.p
-              initial={animateReveal ? { opacity: 0, y: 10 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: animateReveal ? 2.6 : 0 }}
-              className="mt-6 font-serif text-lg italic text-houx"
-            >
-              Un petit bout de moi, rien que pour toi.
-            </motion.p>
           </motion.div>
         )}
       </AnimatePresence>
