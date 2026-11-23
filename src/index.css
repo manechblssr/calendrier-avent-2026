@@ -771,3 +771,36 @@ button {
     linear-gradient(170deg, #fffdf8, #fff6f0);
   box-shadow: 0 16px 30px -18px rgba(90, 34, 54, 0.55), inset 0 0 0 1.5px rgba(224, 191, 184, 0.9);
 }
+
+/* ─── Case 19 : choix de la Pom'Potes ─────────────────────── */
+.pompote-stage {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.95), transparent 60%),
+    linear-gradient(170deg, #fff7fa, #ffe3ec 60%, #fbe2d6);
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, 0.4);
+}
+/* Fond blanc des photos produit fondu dans le décor */
+.pompote-img { mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; }
+.pompote-mystery { mix-blend-mode: normal; filter: drop-shadow(0 10px 16px rgba(20, 5, 15, 0.45)); }
+.pompote-podium {
+  background: radial-gradient(closest-side, rgba(212, 175, 55, 0.55), rgba(231, 84, 128, 0.25) 60%, transparent);
+  filter: blur(2px);
+}
+.pompote-spotlight {
+  background: linear-gradient(180deg, rgba(255, 240, 200, 0.55), transparent 85%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  opacity: 0.6;
+}
+.pompote-arrow {
+  z-index: 5;
+  color: #fff;
+  background: linear-gradient(145deg, #ff85a2, #b3123e);
+  box-shadow: 0 6px 14px -6px rgba(120, 20, 60, 0.7), inset 0 0 0 2px rgba(247, 231, 206, 0.7);
+}
+.pompote-arrow:active { transform: scale(0.9); }
+.pompote-warning {
+  color: #fff;
+  background: repeating-linear-gradient(-45deg, #1a1014 0 10px, #b3123e 10px 20px);
+  box-shadow: 0 0 0 2px #d4af37;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}

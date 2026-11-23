@@ -5,6 +5,7 @@ import { Day5PaintingGift } from './Day5PaintingGift'
 import { Day7ThirtyThings } from './Day7ThirtyThings'
 import { Day13ManechOrPhilosopher } from './Day13ManechOrPhilosopher'
 import { Day18PrideAndPrejudice } from './Day18PrideAndPrejudice'
+import { Day19PomPoteSelect } from './Day19PomPoteSelect'
 import { Day22ManechQuiz } from './Day22ManechQuiz'
 
 /** Props communes à toutes les surprises interactives. */
@@ -23,4 +24,5 @@ export const interactiveRegistry: Record<InteractiveComponentId, ComponentType<I
   'manech-quiz': Day22ManechQuiz,
   'painting-gift': Day5PaintingGift,
   'thirty-things': Day7ThirtyThings,
+  'pompote-select': Day19PomPoteSelect,
 }
