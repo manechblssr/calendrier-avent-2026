@@ -10,6 +10,8 @@ export interface LoveNoteSurprise {
   body: string
   /** Ex. « Ton amoureux » */
   signature?: string
+  /** 'envelope' : enveloppe scellée qui s'ouvre, puis la lettre se déplie. */
+  presentation?: 'card' | 'envelope'
 }
 
 /** Photo souvenir avec légende. Mettre les images dans /public/photos/ et référencer `photos/xxx.jpg`. */

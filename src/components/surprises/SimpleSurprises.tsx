@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Calendar, Check, Download, Gift, Headphones, Link as LinkIcon, MapPin } from 'lucide-react'
 import { motion } from 'motion/react'
+import { EnvelopeLetter } from './EnvelopeLetter'
 import type { CouponSurprise, LoveNoteSurprise, MediaSurprise, PhotoMemorySurprise } from '../../types/calendar'
 
 /** Chemin d'un fichier de /public, compatible GitHub Pages (chemins relatifs). */
@@ -24,6 +25,9 @@ export function PlaceholderView({ day }: { day: number }) {
 
 export function LoveNoteView({ surprise }: { surprise: LoveNoteSurprise }) {
   const paragraphs = surprise.body.split(/\n\s*\n/)
+  if (surprise.presentation === 'envelope') {
+    return <EnvelopeLetter paragraphs={paragraphs} greeting={surprise.greeting} signature={surprise.signature} />
+  }
   return (
     <article className="mx-auto max-w-prose font-serif text-[1.08rem] leading-[1.8] text-encre">
       {surprise.greeting && <p className="mb-3 font-script text-3xl text-framboise">{surprise.greeting}</p>}
