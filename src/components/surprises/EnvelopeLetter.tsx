@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
-import { burstHearts } from '../../utils/effects'
 import { prefersReducedMotion } from '../../utils/motionPreference'
 
 interface EnvelopeLetterProps {
@@ -33,7 +32,6 @@ export function EnvelopeLetter({ paragraphs, greeting, signature }: EnvelopeLett
       await animate('.env-body', { y: [0, 90], opacity: [1, 0], scale: [1, 0.9] }, { duration: 0.5, ease: 'easeIn' })
     }
     setPhase('open')
-    burstHearts({ x: 0.5, y: 0.35 })
   }
 
   return (
