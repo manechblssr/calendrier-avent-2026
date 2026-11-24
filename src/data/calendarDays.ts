@@ -39,7 +39,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
   3: {
     title: 'Petite anecdote',
     surprise: anecdote(
-      "Quand je parle de toi à mes amis, je leur dis bien : « Margot, c'est une femme, pas une meuf. »\n\nSurtout quand un pote parle d'une fille moyennement sympathique : c'est pour leur montrer ce qu'est une femme.",
+      "Je sais pas si je te l'ai déjà dit, mais en CM1 ou CM2, j'ai participé à un concours de lecture avec plusieurs écoles, et j'ai fini 4e.\n\nEt au cas où je te l'aurais déjà dit, je t'en raconte une autre, car je suis d'humeur généreuse.\n\nQuand j'étais petit, je me suis amusé à monter les escaliers de mon ancienne maison avec ma poubelle sur la tête. Résultat : je me suis cogné contre le mur, et je l'ai cassé.",
     ),
   },
   8: {
