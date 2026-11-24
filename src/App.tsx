@@ -61,7 +61,7 @@ export default function App() {
   const handleOpened = useCallback(
     (day: number, origin: Origin) => {
       markOpened(day)
-      burstHearts(origin)
+      if (!calendarDays[day - 1].noConfetti) burstHearts(origin)
       if (soundOn) playChime()
       window.setTimeout(() => openModal(day), 450)
     },

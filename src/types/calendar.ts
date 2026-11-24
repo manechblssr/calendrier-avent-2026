@@ -113,6 +113,8 @@ export interface CalendarDay {
   size: CardSize
   /** Habillage spécial dans la grille (ex. 'gift-box' : grosse boîte cadeau rose et or). */
   variant?: CardVariant
+  /** Ouverture sans confettis (ex. une lettre qu'on veut ouvrir calmement). */
+  noConfetti?: boolean
 }
 
 export type CardVariant = 'gift-box'

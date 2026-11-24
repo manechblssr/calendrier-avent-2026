@@ -148,8 +148,10 @@ export function OpeningStage({ data, from, intensity, soundOn, onDone }: Opening
 
       // 6. Éclat final et confettis
       void animate('.stage-flash', { opacity: [0, big ? 1 : 0.8, 0], scale: [0.4, big ? 3 : 2.2] }, { duration: big ? 0.9 : 0.6, ease: 'easeOut' })
-      burstHearts({ x: 0.5, y: 0.48 })
-      if (big) window.setTimeout(() => burstHearts({ x: 0.5, y: 0.4 }), 380)
+      if (!data.noConfetti) {
+        burstHearts({ x: 0.5, y: 0.48 })
+        if (big) window.setTimeout(() => burstHearts({ x: 0.5, y: 0.4 }), 380)
+      }
       await step(wait(big ? 650 : 400))
 
       onDone()

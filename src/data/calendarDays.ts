@@ -111,7 +111,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
  * Teinte et taille de chaque case.
  * Tailles : 'sm' petite, 'wide' / 'tall' moyenne (2 cases en largeur / hauteur), 'big' grande (2 × 2).
  */
-const look: Record<number, { tone: CardTone; size: CardSize; variant?: CardVariant }> = {
+const look: Record<number, { tone: CardTone; size: CardSize; variant?: CardVariant; noConfetti?: boolean }> = {
   1: { tone: 'framboise', size: 'wide' },
   2: { tone: 'blush', size: 'sm' },
   3: { tone: 'champagne', size: 'sm' },
@@ -132,7 +132,7 @@ const look: Record<number, { tone: CardTone; size: CardSize; variant?: CardVaria
   18: { tone: 'bonbon', size: 'big', variant: 'gift-box' },
   19: { tone: 'bonbon', size: 'tall' },
   20: { tone: 'champagne', size: 'sm' },
-  21: { tone: 'sapin', size: 'wide' },
+  21: { tone: 'sapin', size: 'wide', noConfetti: true },
   22: { tone: 'framboise', size: 'sm' },
   23: { tone: 'neige', size: 'sm' },
   24: { tone: 'framboise', size: 'big' },
