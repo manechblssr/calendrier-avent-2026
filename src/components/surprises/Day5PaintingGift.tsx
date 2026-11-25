@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { burstHearts } from '../../utils/effects'
 import { notify } from '../../utils/notify'
@@ -21,6 +21,12 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
   const [phase, setPhase] = useState<Phase>(completedAt ? 'revealed' : 'wrapped')
   const [animateReveal, setAnimateReveal] = useState(false)
   const [scope, animate] = useAnimate<HTMLDivElement>()
+
+  // Précharge le tableau pendant que le cadeau tremble : il est prêt au moment du déballage
+  useEffect(() => {
+    const img = new Image()
+    img.src = PAINTING_SRC
+  }, [])
 
   const unwrap = async () => {
     if (phase === 'unwrapping') return
