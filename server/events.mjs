@@ -39,15 +39,16 @@ export const EVENTS = {
   'case22-bisous': (d) =>
     `💌 Case 22 (le grand quiz) : elle te doit ${bisous(int(d.total))} au total.\n` +
     `• Mauvaises réponses : ${int(d.mistakes)}\n• Pensées pour toi par jour : ${int(d.thoughts)}`,
+
+  /** Photo enregistrée sur son téléphone (cases photo). */
+  'photo-enregistree': (d) =>
+    `📸 Case ${int(d.day, 24)} : Margot a enregistré la photo « ${clip(d.title, 80)} »` +
+    (d.description ? ` (${clip(d.description, 140)}).` : '.'),
 }
 
-/**
- * Construit le texte d'un évènement, ou renvoie null s'il n'est pas autorisé.
- * `preview` : envoi fait depuis le mode aperçu (tes propres tests).
- */
-export function formatEvent(name, data = {}, preview = false) {
+/** Construit le texte d'un évènement, ou renvoie null s'il n'est pas autorisé. */
+export function formatEvent(name, data = {}) {
   const format = Object.hasOwn(EVENTS, name) ? EVENTS[name] : null
   if (!format) return null
-  const text = clip(format(data && typeof data === 'object' ? data : {}), 3500)
-  return preview ? `🧪 (mode aperçu)\n${text}` : text
+  return clip(format(data && typeof data === 'object' ? data : {}), 3500)
 }

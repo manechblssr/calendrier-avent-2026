@@ -36,7 +36,7 @@ function SurpriseBody({
     case 'love-note':
       return <LoveNoteView surprise={s} />
     case 'photo-memory':
-      return <PhotoMemoryView surprise={s} />
+      return <PhotoMemoryView surprise={s} day={content.day} title={content.title} />
     case 'coupon':
       return <CouponView surprise={s} redeemedAt={redeemed[content.key]} onRedeem={() => onRedeem(content.key)} />
     case 'media':

@@ -74,7 +74,7 @@ async function handleNotify(req, res) {
   } catch {
     return json(res, 400, { ok: false, error: 'requête invalide' })
   }
-  const text = formatEvent(String(payload?.event ?? ''), payload?.data, payload?.preview === true)
+  const text = formatEvent(String(payload?.event ?? ''), payload?.data)
   if (!text) return json(res, 400, { ok: false, error: 'évènement inconnu' })
   if (!allowSend()) return json(res, 429, { ok: false, error: 'trop de messages' })
   try {

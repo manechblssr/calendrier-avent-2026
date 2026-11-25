@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Calendar, Check, Download, Gift, Headphones, Link as LinkIcon, MapPin } from 'lucide-react'
 import { motion } from 'motion/react'
 import { EnvelopeLetter } from './EnvelopeLetter'
+import { notify } from '../../utils/notify'
 import type { CouponSurprise, LoveNoteSurprise, MediaSurprise, PhotoMemorySurprise } from '../../types/calendar'
 
 /** Chemin d'un fichier de /public, compatible GitHub Pages (chemins relatifs). */
@@ -77,13 +78,14 @@ async function savePhoto(src: string): Promise<'shared' | 'downloaded' | 'cancel
   return 'downloaded'
 }
 
-function SavePhotoButton({ src }: { src: string }) {
+function SavePhotoButton({ src, onSaved }: { src: string; onSaved?: () => void }) {
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')
   const onSave = async () => {
     setState('busy')
     try {
       const result = await savePhoto(src)
       setState(result === 'cancelled' ? 'idle' : 'done')
+      if (result !== 'cancelled') onSaved?.()
     } catch {
       setState('idle')
     }
@@ -101,7 +103,11 @@ function SavePhotoButton({ src }: { src: string }) {
   )
 }
 
-export function PhotoMemoryView({ surprise }: { surprise: PhotoMemorySurprise }) {
+export function PhotoMemoryView({ surprise, day = 0, title = '' }: { surprise: PhotoMemorySurprise; day?: number; title?: string }) {
+  // Te prévient sur Telegram quand elle enregistre la photo (pas pour les exemples du mode aperçu)
+  const onSaved = () => {
+    if (day > 0) notify('photo-enregistree', { day, title, description: surprise.alt })
+  }
   return (
     <figure className="mx-auto max-w-md">
       <motion.div
@@ -129,7 +135,7 @@ export function PhotoMemoryView({ surprise }: { surprise: PhotoMemorySurprise })
       )}
       {(surprise.downloadable ?? true) && (
         <div className="mt-5 text-center">
-          <SavePhotoButton src={surprise.src} />
+          <SavePhotoButton src={surprise.src} onSaved={onSaved} />
         </div>
       )}
     </figure>
