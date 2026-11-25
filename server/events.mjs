@@ -15,6 +15,9 @@ export const EVENTS = {
   /** Message de test (npm run bot:test). */
   ping: () => '🔔 Test : le calendrier est bien relié à Telegram.',
 
+  /** Une case vient d'être déballée (première ouverture). */
+  'case-ouverte': (d) => `🎁 Margot vient d’ouvrir la case ${int(d.day, 24)} : « ${clip(d.title, 80)} ».`,
+
   /** Case 1 : elle a appuyé sur « Avec plaisir ». */
   'case1-bisou': () => '💋 Case 1 : Margot a accepté le gros bisou baveux. À réclamer immédiatement !',
 

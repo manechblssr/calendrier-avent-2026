@@ -14,6 +14,10 @@ import { ToastStack, type ToastMessage } from './components/Toast'
 import { useCalendarClock } from './hooks/useCalendarClock'
 import { useCompletedDays, useOpenedDays, useRedeemedCoupons, useSoundPreference } from './hooks/usePersistentState'
 import { burstHearts, playChime } from './utils/effects'
+import { notify } from './utils/notify'
+
+/** Te prévient sur Telegram à chaque case déballée (première ouverture uniquement). */
+const notifyOpened = (day: number) => notify('case-ouverte', { day, title: calendarDays[day - 1].title })
 import { forceFullMotion } from './utils/motionPreference'
 import { formatRemaining, getDayStatus, getRemaining, getUnlockDate } from './utils/timeLock'
 
@@ -61,6 +65,7 @@ export default function App() {
   const handleOpened = useCallback(
     (day: number, origin: Origin) => {
       markOpened(day)
+      notifyOpened(day)
       if (!calendarDays[day - 1].noConfetti) burstHearts(origin)
       if (soundOn) playChime()
       window.setTimeout(() => openModal(day), 450)
@@ -76,6 +81,7 @@ export default function App() {
     if (!stage) return
     const day = stage.day
     markOpened(day)
+    notifyOpened(day)
     if (soundOn) playChime()
     window.setTimeout(() => openModal(day), 200)
     window.setTimeout(() => setStage(null), 450)
