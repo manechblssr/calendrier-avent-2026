@@ -6,4 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
+  // En développement, les envois vers Telegram passent par le serveur local (npm start)
+  server: { proxy: { '/api': 'http://localhost:8080' } },
 })

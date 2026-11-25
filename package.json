@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server/server.mjs",
+    "bot:setup": "node server/setup.mjs",
+    "bot:test": "node server/test.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
