@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { burstHearts } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 import { readJSON, writeJSON } from '../../utils/storage'
 import { CALENDAR_YEAR } from '../../utils/timeLock'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
@@ -64,6 +65,7 @@ export function Day19PomPoteSelect({ onComplete }: InteractiveSurpriseProps) {
     writeJSON(CHOICE_KEY, current.id)
     setSaved(current.id)
     setJustChosen(true)
+    notify('case19-pompote', { range: current.range, flavors: current.flavors.join(' / '), mystery: current.mystery === true })
     onComplete()
     burstHearts({ x: 0.5, y: 0.45 })
   }

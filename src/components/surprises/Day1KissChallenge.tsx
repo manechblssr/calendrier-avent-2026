@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Synthet
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { Lock, RotateCcw } from 'lucide-react'
 import { burstKisses } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 
 interface Day1KissChallengeProps {
   /** Date à laquelle le défi a été réussi (le bisou accepté), si c'est déjà fait. */
@@ -45,6 +46,7 @@ export function Day1KissChallenge({ completedAt, onComplete }: Day1KissChallenge
   const [won, setWon] = useState(Boolean(completedAt))
 
   const handleYes = () => {
+    notify('case1-bisou')
     burstKisses()
     setWon(true)
     onComplete()

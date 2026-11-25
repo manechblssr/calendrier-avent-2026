@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { burstHearts } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 import { prefersReducedMotion } from '../../utils/motionPreference'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
@@ -23,6 +24,7 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
 
   const unwrap = async () => {
     if (phase === 'unwrapping') return
+    notify('case5-tableau-ouvert')
     setPhase('unwrapping')
     if (!prefersReducedMotion()) {
       await wait(30)
@@ -97,7 +99,10 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
                 {phase === 'wrapped' && (
                   <button
                     type="button"
-                    onClick={() => setPhase('waiting')}
+                    onClick={() => {
+                      notify('case5-attendre')
+                      setPhase('waiting')
+                    }}
                     className="min-h-12 rounded-full border-2 border-or/60 bg-white/80 px-6 py-2.5 font-bold text-encre-doux"
                   >
                     Attendre qu'on se voie

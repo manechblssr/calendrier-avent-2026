@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'motion/react'
 import { Heart, Star } from 'lucide-react'
 import { burstHearts } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 /**
@@ -27,6 +28,7 @@ export function Day18PrideAndPrejudice({ completedAt, onComplete }: InteractiveS
     const now = new Date().toISOString()
     setValidatedAt(now)
     setJustValidated(true)
+    notify('case18-billets')
     onComplete()
     window.setTimeout(() => burstHearts({ x: 0.5, y: 0.55 }), 350)
   }

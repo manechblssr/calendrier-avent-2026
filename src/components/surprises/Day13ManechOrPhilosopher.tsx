@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, RotateCcw, X } from 'lucide-react'
 import { burstHearts, burstKisses } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 type Author = 'manech' | 'philosophe'
@@ -64,6 +65,8 @@ export function Day13ManechOrPhilosopher({ onComplete }: InteractiveSurpriseProp
     const nextStep = step + 1
     setStep(nextStep)
     if (nextStep >= order.length) {
+      const missed = answers.filter((a) => !a.correct).length
+      notify('case13-bisous', { kisses: missed, correct: answers.length - missed })
       onComplete()
       window.setTimeout(() => burstKisses(), 250)
     }

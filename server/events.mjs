@@ -4,18 +4,50 @@
 // n'importe quoi à ton bot.
 
 const clip = (value, max = 200) => String(value ?? '').slice(0, max)
+/** Entier positif borné (les nombres viennent du navigateur : on ne leur fait pas confiance). */
+const int = (value, max = 99999) => {
+  const n = Math.floor(Number(value))
+  return Number.isFinite(n) ? Math.min(Math.max(n, 0), max) : 0
+}
+const bisous = (n) => `${n} bisou${n > 1 ? 's' : ''}`
 
 export const EVENTS = {
-  /** Message de test (npm run bot:test ou depuis le site). */
+  /** Message de test (npm run bot:test). */
   ping: () => '🔔 Test : le calendrier est bien relié à Telegram.',
 
-  // Les informations que tu veux recevoir seront ajoutées ici, par exemple :
-  // 'case-ouverte': (d) => `🎁 Margot vient d'ouvrir la case ${clip(d.day, 3)}`,
+  /** Case 1 : elle a appuyé sur « Avec plaisir ». */
+  'case1-bisou': () => '💋 Case 1 : Margot a accepté le gros bisou baveux. À réclamer immédiatement !',
+
+  /** Case 5 : elle a ouvert le cadeau (ou préféré attendre). */
+  'case5-tableau-ouvert': () => '🖼️ Case 5 : Margot a ouvert le cadeau et découvert le tableau « Manech 3 ans ».',
+  'case5-attendre': () => '⏳ Case 5 : Margot préfère attendre qu’on se voie pour ouvrir le cadeau.',
+
+  /** Case 13 : fin du jeu « Manech ou philosophe ? ». */
+  'case13-bisous': (d) =>
+    `🏛️ Case 13 (Manech ou philosophe ?) : ${int(d.correct, 5)}/5 bonnes réponses.\n💋 Elle te doit ${bisous(int(d.kisses, 5))}.`,
+
+  /** Case 18 : elle a utilisé les deux billets. */
+  'case18-billets': () => '🎬 Case 18 : Margot a utilisé les 2 billets. Soirée Pride & Prejudice dans le canapé !',
+
+  /** Case 19 : la Pom’Potes choisie. */
+  'case19-pompote': (d) =>
+    d.mystery
+      ? '🍎 Case 19 : Margot a choisi la Pom’Potes MYSTÈRE ⚠️ (attention, c’est spécial).'
+      : `🍎 Case 19 : Margot a choisi « ${clip(d.range, 60)} » (${clip(d.flavors, 120)}).`,
+
+  /** Case 22 : bilan du grand quiz. */
+  'case22-bisous': (d) =>
+    `💌 Case 22 (le grand quiz) : elle te doit ${bisous(int(d.total))} au total.\n` +
+    `• Mauvaises réponses : ${int(d.mistakes)}\n• Pensées pour toi par jour : ${int(d.thoughts)}`,
 }
 
-/** Construit le texte d'un évènement, ou renvoie null s'il n'est pas autorisé. */
-export function formatEvent(name, data = {}) {
+/**
+ * Construit le texte d'un évènement, ou renvoie null s'il n'est pas autorisé.
+ * `preview` : envoi fait depuis le mode aperçu (tes propres tests).
+ */
+export function formatEvent(name, data = {}, preview = false) {
   const format = Object.hasOwn(EVENTS, name) ? EVENTS[name] : null
   if (!format) return null
-  return clip(format(data && typeof data === 'object' ? data : {}), 3500)
+  const text = clip(format(data && typeof data === 'object' ? data : {}), 3500)
+  return preview ? `🧪 (mode aperçu)\n${text}` : text
 }

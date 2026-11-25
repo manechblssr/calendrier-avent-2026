@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Heart, RotateCcw } from 'lucide-react'
 import { burstHearts, burstKisses } from '../../utils/effects'
+import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 /**
@@ -94,6 +95,7 @@ export function Day22ManechQuiz({ onComplete }: InteractiveSurpriseProps) {
   const nextFrom = (from: number) => setStep((s) => (s === from ? from + 1 : s))
 
   const finish = (n: number) => {
+    notify('case22-bisous', { total: mistakes + n, mistakes, thoughts: n })
     setThoughts(n)
     setStep(QUESTIONS.length)
     onComplete()
