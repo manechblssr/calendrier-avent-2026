@@ -34,13 +34,13 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
     setPhase('unwrapping')
     if (!prefersReducedMotion()) {
       await wait(30)
-      // Le nœud s'envole, les rubans glissent, le couvercle saute, le papier se déchire
+      // Le nœud s'envole, les rubans glissent, puis le papier se déchire en deux
       await animate('.gift-bow', { y: -170, rotate: 240, scale: 0.6, opacity: 0 }, { duration: 0.7, ease: [0.4, 0, 0.6, 1] })
       await Promise.all([
         animate('.gift-ribbon-v', { scaleY: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
         animate('.gift-ribbon-h', { scaleX: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
       ])
-      await animate('.gift-lid', { y: -140, rotate: -28, opacity: 0 }, { duration: 0.55, ease: [0.3, 0.8, 0.4, 1] })
+      void animate('.gift-edge', { opacity: 0 }, { duration: 0.4 })
       void animate('.gift-flash', { opacity: [0, 1, 0], scale: [0.4, 2.4] }, { duration: 0.7 })
       await Promise.all([
         animate('.gift-left', { x: -200, y: 60, rotate: -45, opacity: 0 }, { duration: 0.65, ease: 'easeIn' }),
@@ -65,18 +65,17 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
                 : "Un cadeau t'attend. Tu l'ouvres maintenant, ou on attend de se voir ?"}
             </p>
 
-            {/* Le cadeau */}
-            <div ref={scope} className="relative mx-auto mt-6 h-[250px] w-[230px]">
+            {/* Le cadeau : un paquet plat, au format du tableau (portrait 2:3) */}
+            <div ref={scope} className="relative mx-auto mt-6 h-[285px] w-[190px]">
               <div className={`gift-wrap absolute inset-0 ${phase === 'unwrapping' ? '' : 'gift-shake'}`}>
-                <div className="gift-flash pointer-events-none absolute left-1/2 top-1/2 -ml-[120px] -mt-[120px] h-[240px] w-[240px] rounded-full" style={{ opacity: 0 }} />
-                <div className="gift-left gift-paper absolute bottom-0 left-0 h-[72%] w-1/2 rounded-l-xl" />
-                <div className="gift-right gift-paper absolute bottom-0 right-0 h-[72%] w-1/2 rounded-r-xl" />
-                <span className="gift-ribbon-v gift-ribbon absolute bottom-0 left-1/2 -ml-[15px] h-[72%] w-[30px]" />
-                <span className="gift-ribbon-h gift-ribbon absolute bottom-[30%] left-0 h-[28px] w-full" />
-                <div className="gift-lid gift-paper absolute left-[-10px] right-[-10px] top-[18%] h-[16%] rounded-lg">
-                  <span className="gift-ribbon absolute left-1/2 top-0 -ml-[15px] h-full w-[30px]" />
-                </div>
-                <svg viewBox="0 0 120 70" className="gift-bow absolute left-1/2 top-[1%] -ml-[62px] w-[124px]" aria-hidden>
+                <div className="gift-flash pointer-events-none absolute left-1/2 top-1/2 -ml-[130px] -mt-[130px] h-[260px] w-[260px] rounded-full" style={{ opacity: 0 }} />
+                {/* Épaisseur du châssis, visible sur le côté */}
+                <div className="gift-edge absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-md" />
+                <div className="gift-left gift-paper gift-canvas absolute inset-y-0 left-0 w-1/2 rounded-l-md" />
+                <div className="gift-right gift-paper gift-canvas absolute inset-y-0 right-0 w-1/2 rounded-r-md" />
+                <span className="gift-ribbon-v gift-ribbon absolute inset-y-0 left-1/2 -ml-[13px] w-[26px]" />
+                <span className="gift-ribbon-h gift-ribbon absolute left-0 top-[38%] h-[24px] w-full" />
+                <svg viewBox="0 0 120 70" className="gift-bow absolute left-1/2 top-[38%] -ml-[56px] -mt-[48px] w-[112px]" aria-hidden>
                   <path d="M60 46C46 16 12 6 8 24c-4 17 22 24 52 22zM60 46C74 16 108 6 112 24c4 17-22 24-52 22z" fill="#e0b54a" stroke="#9a7420" strokeWidth="2" />
                   <path d="M56 46l-14 22 10-3 6 6zM64 46l14 22-10-3-6 6z" fill="#d4a63a" stroke="#9a7420" strokeWidth="1.5" />
                   <ellipse cx="60" cy="46" rx="10" ry="8" fill="#f0cc6a" stroke="#9a7420" strokeWidth="2" />
