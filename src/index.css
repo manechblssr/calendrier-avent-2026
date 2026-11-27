@@ -24,6 +24,8 @@
 }
 
 html {
+  /* Pas de zoom : on peut faire défiler, mais ni pincer ni double-taper pour zoomer */
+  touch-action: pan-x pan-y;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
