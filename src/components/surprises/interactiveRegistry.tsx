@@ -3,6 +3,7 @@ import type { InteractiveComponentId } from '../../types/calendar'
 import { Day1KissChallenge } from './Day1KissChallenge'
 import { Day5PaintingGift } from './Day5PaintingGift'
 import { Day7ThirtyThings } from './Day7ThirtyThings'
+import { Day9Chocolates } from './Day9Chocolates'
 import { Day13ManechOrPhilosopher } from './Day13ManechOrPhilosopher'
 import { Day18PrideAndPrejudice } from './Day18PrideAndPrejudice'
 import { Day19PomPoteSelect } from './Day19PomPoteSelect'
@@ -25,4 +26,5 @@ export const interactiveRegistry: Record<InteractiveComponentId, ComponentType<I
   'painting-gift': Day5PaintingGift,
   'thirty-things': Day7ThirtyThings,
   'pompote-select': Day19PomPoteSelect,
+  chocolates: Day9Chocolates,
 }

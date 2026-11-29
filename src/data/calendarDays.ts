@@ -103,6 +103,7 @@ const content: Partial<Record<number, { title?: string; surprise: Surprise }>> =
       "Pour cette case, je savais pas trop quoi mettre, honnêtement. Donc j'ai décidé de te dire une autre chose qui fait que je sais que je t'aime.\n\nDéjà, pour te mettre dans le contexte : j'ai cette pensée à l'intérieur de moi, une image de moi qui veut un peu fuir toutes les discussions en courant, en voulant clôturer la discussion au plus vite, comme si quelqu'un ou quelque chose m'attendait, que ce soit en vrai ou par message.\n\nJe sais pas comment l'expliquer, mais à certains moments d'une conversation avec quelqu'un, j'ai cette image qui revient : moi qui m'enfuis. C'est trop bizarre, mais vraiment, l'image est claire dans ma tête. Je peux même te dire que, quand elle revient, je suis la plupart du temps à côté du terrain multisport extérieur de mon collège, et d'un coup, je prends de l'élan et je fuis.\n\nEt donc, tout ça pour dire qu'avec toi, cette image ne m'est jamais arrivée. Alors que même avec mes amis les plus proches, ça m'est déjà arrivé, et pas qu'une fois. Même, je sais pas, genre même quand je suis triste et que je te parle, je n'ai jamais eu cette image de moi qui me dit de fuir.\n\nVoilà. Je t'aime, Margot.",
     ),
   },
+  9: { title: 'Des ours en guimauve', surprise: { type: 'interactive', component: 'chocolates' } },
   22: { title: 'Le grand quiz de Manech', surprise: { type: 'interactive', component: 'manech-quiz' } },
   18: { title: 'Soirée film en amoureux', surprise: { type: 'interactive', component: 'pride-and-prejudice' } },
 }
