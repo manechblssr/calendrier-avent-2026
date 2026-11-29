@@ -6,6 +6,7 @@ import { notify } from '../../utils/notify'
 import { readJSON, writeJSON } from '../../utils/storage'
 import { CALENDAR_YEAR } from '../../utils/timeLock'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 interface PomPote {
   id: string
@@ -41,6 +42,7 @@ export function Day19PomPoteSelect({ onComplete }: InteractiveSurpriseProps) {
   const chosen = POMPOTES.find((p) => p.id === saved)
 
   const go = (delta: number) => {
+    sfx('whoosh')
     setDirection(delta)
     setIndex((i) => wrap(i + delta))
   }
@@ -64,6 +66,7 @@ export function Day19PomPoteSelect({ onComplete }: InteractiveSurpriseProps) {
   const choose = () => {
     writeJSON(CHOICE_KEY, current.id)
     setSaved(current.id)
+    sfx('fanfare')
     setJustChosen(true)
     notify('case19-pompote', { range: current.range, flavors: current.flavors.join(' / '), mystery: current.mystery === true })
     onComplete()

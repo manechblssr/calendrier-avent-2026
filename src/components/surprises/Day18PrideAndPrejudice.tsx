@@ -4,6 +4,7 @@ import { Heart, Star } from 'lucide-react'
 import { burstHearts } from '../../utils/effects'
 import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 /**
  * Photo de la vraie jaquette du DVD (optionnelle).
@@ -27,6 +28,7 @@ export function Day18PrideAndPrejudice({ completedAt, onComplete }: InteractiveS
   const validate = () => {
     const now = new Date().toISOString()
     setValidatedAt(now)
+    sfx('stamp')
     setJustValidated(true)
     notify('case18-billets')
     onComplete()
@@ -120,6 +122,7 @@ function DvdStage() {
   })
 
   const tap = () => {
+    sfx('whoosh')
     speed.current = reduced ? 120 : BOOST_SPEED
     const fresh: Spark[] = Array.from({ length: 7 }, (_, i) => ({
       id: ++sparkId.current,

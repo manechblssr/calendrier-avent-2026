@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { prefersReducedMotion } from '../../utils/motionPreference'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 const BOX_SRC = 'chocolats/ours-guimauve.webp'
 
@@ -14,6 +15,7 @@ export function Day9Chocolates(_: InteractiveSurpriseProps) {
   const [tries, setTries] = useState(0)
 
   const shake = () => {
+    sfx('rattle')
     setTries((n) => n + 1)
     if (prefersReducedMotion() || !scope.current) return
     void animate(

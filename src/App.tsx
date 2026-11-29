@@ -67,10 +67,10 @@ export default function App() {
       markOpened(day)
       notifyOpened(day)
       if (!calendarDays[day - 1].noConfetti) burstHearts(origin)
-      if (soundOn) playChime()
+      playChime()
       window.setTimeout(() => openModal(day), 450)
     },
-    [markOpened, openModal, soundOn],
+    [markOpened, openModal],
   )
 
   const handleDramaticOpen = useCallback((day: number, rect: DOMRect) => {
@@ -82,7 +82,7 @@ export default function App() {
     const day = stage.day
     markOpened(day)
     notifyOpened(day)
-    if (soundOn) playChime()
+    playChime()
     window.setTimeout(() => openModal(day), 200)
     window.setTimeout(() => setStage(null), 450)
   }
@@ -132,7 +132,6 @@ export default function App() {
           data={calendarDays[stage.day - 1]}
           from={stage.rect}
           intensity={calendarDays[stage.day - 1].size === 'big' ? 'big' : 'medium'}
-          soundOn={soundOn}
           onDone={handleStageDone}
         />
       )}

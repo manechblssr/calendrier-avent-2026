@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { EnvelopeLetter } from './EnvelopeLetter'
 import { notify } from '../../utils/notify'
 import type { CouponSurprise, LoveNoteSurprise, MediaSurprise, PhotoMemorySurprise } from '../../types/calendar'
+import { sfx } from '../../utils/sound'
 
 /** Chemin d'un fichier de /public, compatible GitHub Pages (chemins relatifs). */
 export const asset = (src: string) => (/^(https?:|data:|blob:)/.test(src) ? src : src.replace(/^\/+/, ''))
@@ -85,7 +86,10 @@ function SavePhotoButton({ src, onSaved }: { src: string; onSaved?: () => void }
     try {
       const result = await savePhoto(src)
       setState(result === 'cancelled' ? 'idle' : 'done')
-      if (result !== 'cancelled') onSaved?.()
+      if (result !== 'cancelled') {
+        sfx('ding')
+        onSaved?.()
+      }
     } catch {
       setState('idle')
     }

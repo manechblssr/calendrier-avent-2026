@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { prefersReducedMotion } from '../../utils/motionPreference'
+import { sfx } from '../../utils/sound'
 
 interface EnvelopeLetterProps {
   paragraphs: string[]
@@ -21,12 +22,15 @@ export function EnvelopeLetter({ paragraphs, greeting, signature }: EnvelopeLett
     setPhase('opening')
     if (!prefersReducedMotion()) {
       // Le sceau saute et se brise
+      sfx('stamp')
       await animate('.env-seal', { scale: [1, 1.25, 0], rotate: [0, -10, 35], opacity: [1, 1, 0] }, { duration: 0.55, ease: 'easeInOut' })
       // Le rabat s'ouvre vers le haut
+      sfx('whoosh')
       await animate('.env-flap', { rotateX: [0, 180] }, { duration: 0.7, ease: [0.5, 0, 0.3, 1] })
       const flap = scope.current?.querySelector<HTMLElement>('.env-flap')
       if (flap) flap.style.zIndex = '1' // passe derrière la lettre
       // La lettre glisse hors de l'enveloppe
+      sfx('tear')
       await animate('.env-letter', { y: [0, -150] }, { duration: 0.85, ease: [0.3, 0.8, 0.3, 1] })
       // L'enveloppe s'éloigne
       await animate('.env-body', { y: [0, 90], opacity: [1, 0], scale: [1, 0.9] }, { duration: 0.5, ease: 'easeIn' })

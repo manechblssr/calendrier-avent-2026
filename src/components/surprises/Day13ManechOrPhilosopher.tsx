@@ -4,6 +4,7 @@ import { Check, RotateCcw, X } from 'lucide-react'
 import { burstHearts, burstKisses } from '../../utils/effects'
 import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 type Author = 'manech' | 'philosophe'
 
@@ -58,6 +59,7 @@ export function Day13ManechOrPhilosopher({ onComplete }: InteractiveSurpriseProp
     setPicked(choice)
     setAnswers((prev) => [...prev, { quote, correct }])
     if (correct) burstHearts({ x: 0.5, y: 0.45 })
+    sfx(correct ? 'ding' : 'kiss')
   }
 
   const next = () => {

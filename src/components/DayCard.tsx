@@ -3,6 +3,7 @@ import { motion, useAnimate } from 'motion/react'
 import { Heart, Lock } from 'lucide-react'
 import type { CalendarDay, DayStatus } from '../types/calendar'
 import { prefersReducedMotion } from '../utils/motionPreference'
+import { sfx } from '../utils/sound'
 
 export interface Origin {
   x: number
@@ -99,6 +100,7 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView, onDra
   const handleClick = async () => {
     if (busy.current) return
     if (status === 'locked') {
+      sfx('bonk')
       onLocked(data.day)
       busy.current = true
       await animate('.card-body', { rotate: [0, -7, 6, -5, 4, -2, 0], x: [0, -3, 3, -2, 2, 0] }, { duration: 0.55 })
@@ -106,9 +108,11 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView, onDra
       return
     }
     if (status === 'available') {
+      sfx('tap')
       if (data.size !== 'sm' && !reducedMotion()) return onDramaticOpen(data.day, scope.current.getBoundingClientRect())
       return playOpening()
     }
+    sfx('tap')
     onView(data.day)
   }
 

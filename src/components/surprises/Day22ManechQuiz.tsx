@@ -4,6 +4,7 @@ import { Heart, RotateCcw } from 'lucide-react'
 import { burstHearts, burstKisses } from '../../utils/effects'
 import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 /**
  * Sticker de Manech (détouré, comme Platon et Aristote).
@@ -202,11 +203,13 @@ function ClassicChoices({ q, onMistake, onNext }: { q: ClassicQuestion; onMistak
   const pick = (i: number) => {
     if (found || wrong.includes(i)) return
     if (i === q.answer) {
+      sfx('ding')
       setFound(true)
       burstHearts({ x: 0.5, y: 0.5 })
     } else {
       setWrong((w) => [...w, i])
       setLastWrong(i)
+      sfx('kiss')
       onMistake()
     }
   }
@@ -301,7 +304,10 @@ function DialogueChoices({ q, onNext }: { q: DialogueQuestion; onNext: () => voi
               <motion.button
                 key={i}
                 type="button"
-                onClick={() => setPicked(i)}
+                onClick={() => {
+                  sfx('bonk')
+                  setPicked(i)
+                }}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.3, rotate: i % 2 ? 25 : -25, y: 40, filter: 'blur(4px)' }}

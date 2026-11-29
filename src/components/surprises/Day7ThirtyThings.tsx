@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 /** Les 30 choses qui font penser à elle (texte de Manech). */
 const THINGS: { text: string }[] = [
@@ -48,13 +49,15 @@ export function Day7ThirtyThings({ onComplete }: InteractiveSurpriseProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const toggle = (i: number) =>
+  const toggle = (i: number) => {
+    sfx('tap')
     setHearts((prev) => {
       const next = new Set(prev)
       if (next.has(i)) next.delete(i)
       else next.add(i)
       return next
     })
+  }
 
   return (
     <div className="mx-auto max-w-md">

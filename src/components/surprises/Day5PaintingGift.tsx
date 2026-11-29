@@ -4,6 +4,7 @@ import { burstHearts } from '../../utils/effects'
 import { notify } from '../../utils/notify'
 import { prefersReducedMotion } from '../../utils/motionPreference'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
+import { sfx } from '../../utils/sound'
 
 const PAINTING_SRC = 'photos/tableau-manech-3-ans.jpg'
 const PAINTING_TITLE = 'Manech 3 ans'
@@ -35,18 +36,21 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
     if (!prefersReducedMotion()) {
       await wait(30)
       // Le nœud s'envole, les rubans glissent, puis le papier se déchire en deux
+      sfx('whoosh')
       await animate('.gift-bow', { y: -170, rotate: 240, scale: 0.6, opacity: 0 }, { duration: 0.7, ease: [0.4, 0, 0.6, 1] })
       await Promise.all([
         animate('.gift-ribbon-v', { scaleY: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
         animate('.gift-ribbon-h', { scaleX: 0, opacity: 0 }, { duration: 0.35, ease: 'easeIn' }),
       ])
       void animate('.gift-edge', { opacity: 0 }, { duration: 0.4 })
+      sfx('tear')
       void animate('.gift-flash', { opacity: [0, 1, 0], scale: [0.4, 2.4] }, { duration: 0.7 })
       await Promise.all([
         animate('.gift-left', { x: -200, y: 60, rotate: -45, opacity: 0 }, { duration: 0.65, ease: 'easeIn' }),
         animate('.gift-right', { x: 200, y: 60, rotate: 45, opacity: 0 }, { duration: 0.65, ease: 'easeIn' }),
       ])
     }
+    sfx('fanfare')
     setAnimateReveal(true)
     setPhase('revealed')
     onComplete()

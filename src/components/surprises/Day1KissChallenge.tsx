@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { Lock, RotateCcw } from 'lucide-react'
 import { burstKisses } from '../../utils/effects'
 import { notify } from '../../utils/notify'
+import { sfx } from '../../utils/sound'
 
 interface Day1KissChallengeProps {
   /** Date à laquelle le défi a été réussi (le bisou accepté), si c'est déjà fait. */
@@ -125,6 +126,7 @@ function Challenge({ onYes }: { onYes: () => void }) {
     // touchstart + pointerdown + mouseenter émulé arrivent ensemble sur iPhone : un seul saut
     if (now - lastFlee.current < 180) return
     lastFlee.current = now
+    sfx('whoosh')
 
     const arenaEl = arenaRef.current
     const runnerEl = runnerRef.current
@@ -182,9 +184,11 @@ function Challenge({ onYes }: { onYes: () => void }) {
     e.preventDefault()
     setNudges((n) => n + 1)
     if (!jailed) {
+      sfx('clang')
       setJailed(true)
     } else if (barsScope.current) {
       // Elle insiste : les barreaux tremblent
+      sfx('rattle')
       void animateBars(barsScope.current, { x: [0, -4, 4, -3, 3, 0] }, { duration: 0.4 })
     }
   }

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { STORAGE_KEYS, readJSON, writeJSON } from '../utils/storage'
+import { setSoundEnabled, unlockAudio } from '../utils/sound'
 
 /** Cases déjà ouvertes, sauvegardées dans le localStorage. */
 export function useOpenedDays() {
@@ -24,10 +25,12 @@ export function useOpenedDays() {
 
 /** Préférence sonore (désactivée par défaut). */
 export function useSoundPreference() {
-  const [soundOn, setSoundOn] = useState<boolean>(() => readJSON(STORAGE_KEYS.sound, false))
+  const [soundOn, setSoundOn] = useState<boolean>(() => readJSON(STORAGE_KEYS.sound, true))
   const toggleSound = useCallback(() => {
     setSoundOn((v) => {
       writeJSON(STORAGE_KEYS.sound, !v)
+      setSoundEnabled(!v)
+      if (!v) unlockAudio()
       return !v
     })
   }, [])

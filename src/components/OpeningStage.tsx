@@ -11,7 +11,6 @@ interface OpeningStageProps {
   /** Position de la case dans la grille au moment du toucher. */
   from: DOMRect
   intensity: StageIntensity
-  soundOn: boolean
   /** Fin de la mise en scène : la carte surprise peut s'afficher. */
   onDone: () => void
 }
@@ -65,7 +64,7 @@ function crescendo(n: number, amp: number) {
  * la case s'envole au centre, tremble de plus en plus fort, marque une pause,
  * le nœud se défait lentement, la porte s'ouvre dans un éclat de lumière.
  */
-export function OpeningStage({ data, from, intensity, soundOn, onDone }: OpeningStageProps) {
+export function OpeningStage({ data, from, intensity, onDone }: OpeningStageProps) {
   const [scope, animate] = useAnimate<HTMLDivElement>()
   const cfg = SETTINGS[intensity]
 
@@ -110,7 +109,7 @@ export function OpeningStage({ data, from, intensity, soundOn, onDone }: Opening
       ))
 
       // 2. Suspense : halo qui monte, rayons, étincelles qui convergent, tremblement crescendo
-      if (soundOn) playSuspense(cfg.shake + cfg.pause)
+      playSuspense(cfg.shake + cfg.pause)
       void animate('.stage-halo', { opacity: [0, 1], scale: [0.6, 1.15] }, { duration: cfg.shake, ease: 'easeIn' })
       void animate('.stage-rays', { opacity: [0, big ? 0.9 : 0.55] }, { duration: cfg.shake })
       scope.current.querySelectorAll<HTMLElement>('.stage-spark').forEach((el, i) => {
