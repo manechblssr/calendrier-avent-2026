@@ -50,6 +50,21 @@ Teinte et taille de chaque case : objet `look`. Ordre dans la grille : `gridOrde
 `npm run build` génère un site 100 % statique dans `dist/` : n'importe quel serveur de fichiers statiques suffit (Nginx, Caddy, `npx serve dist`…).
 `base: './'` dans `vite.config.ts` rend les chemins relatifs : le site fonctionne à la racine comme dans un sous-dossier.
 
-Option GitHub Pages (dépôt public) : copier `docs/github-pages-deploy.yml` dans `.github/workflows/deploy.yml`, puis **Settings → Pages → Source : GitHub Actions**.
+### GitHub Pages (actif)
+
+Dépôt **public** + workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) :
+chaque push sur `main` build `dist/` et publie le site sur
+**https://manechblssr.github.io/calendrier-avent-2026/**.
+
+- Source : **Settings → Pages → Source: GitHub Actions**.
+- `VITE_NOTIFY_URL` (variable d'environnements Actions) = URL du relais Telegram (voir ci-dessous).
+
+### Notifications Telegram
+
+Le site statique ne peut pas relayer les évènements : un **Cloudflare Worker** fait
+office de serveur (`worker/index.mjs`, mêmes règles que `server/server.mjs`).
+Procédure complète : [`docs/cloudflare-worker.md`](docs/cloudflare-worker.md).
+
+En local, `npm start` sert toujours `dist/` et relaie sur Telegram avec le `.env` du dossier.
 
 Les cases ouvertes, la préférence sonore et les bons utilisés sont sauvegardés dans le `localStorage` du navigateur.

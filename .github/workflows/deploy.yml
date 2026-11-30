@@ -25,7 +25,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # URL du relais Telegram (Cloudflare Worker) : Settings → Secrets and variables → Actions → Variables
       - run: npm run build
+        env:
+          VITE_NOTIFY_URL: ${{ vars.VITE_NOTIFY_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
