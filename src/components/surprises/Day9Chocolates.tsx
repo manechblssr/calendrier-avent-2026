@@ -7,7 +7,7 @@ import { sfx } from '../../utils/sound'
 const BOX_SRC = 'chocolats/ours-guimauve.webp'
 
 /**
- * Case 9 : la boîte d'ours en guimauve.
+ * Case 7 : la boîte d'ours en guimauve.
  * Si elle touche la boîte, celle-ci tremble : « Ah non non non… ».
  */
 export function Day9Chocolates(_: InteractiveSurpriseProps) {

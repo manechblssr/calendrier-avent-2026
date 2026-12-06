@@ -38,7 +38,7 @@ const THINGS: { text: string }[] = [
 ]
 
 /**
- * Case 7 : « 30 choses qui me font penser à toi ».
+ * Case 9 : « 30 choses qui me font penser à toi ».
  * Un carnet dont les lignes s'écrivent une à une ; toucher une ligne y pose un cœur.
  */
 export function Day7ThirtyThings({ onComplete }: InteractiveSurpriseProps) {
