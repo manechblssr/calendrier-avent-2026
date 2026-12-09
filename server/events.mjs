@@ -25,6 +25,9 @@ export const EVENTS = {
   'case5-tableau-ouvert': () => '🖼️ Case 5 : Margot a ouvert le cadeau et découvert le tableau « Manech 3 ans ».',
   'case5-attendre': () => '⏳ Case 5 : Margot préfère attendre qu’on se voie pour ouvrir le cadeau.',
 
+  /** Case 12 : elle a récupéré le pass. */
+  'case12-pass': () => '🎟️ Case 12 : Margot a récupéré le pass extraterrestre (valable 10 018 ans, utilisable une fois).',
+
   /** Case 13 : fin du jeu « Manech ou philosophe ? ». */
   'case13-bisous': (d) =>
     `🏛️ Case 13 (Manech ou philosophe ?) : ${int(d.correct, 5)}/5 bonnes réponses.\n💋 Elle te doit ${bisous(int(d.kisses, 5))}.`,

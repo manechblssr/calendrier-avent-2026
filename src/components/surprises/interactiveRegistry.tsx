@@ -4,6 +4,7 @@ import { Day1KissChallenge } from './Day1KissChallenge'
 import { Day5PaintingGift } from './Day5PaintingGift'
 import { Day7ThirtyThings } from './Day7ThirtyThings'
 import { Day9Chocolates } from './Day9Chocolates'
+import { Day12Pass } from './Day12Pass'
 import { Day13ManechOrPhilosopher } from './Day13ManechOrPhilosopher'
 import { Day18PrideAndPrejudice } from './Day18PrideAndPrejudice'
 import { Day19PomPoteSelect } from './Day19PomPoteSelect'
@@ -27,4 +28,5 @@ export const interactiveRegistry: Record<InteractiveComponentId, ComponentType<I
   'thirty-things': Day7ThirtyThings,
   'pompote-select': Day19PomPoteSelect,
   chocolates: Day9Chocolates,
+  pass: Day12Pass,
 }
