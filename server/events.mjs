@@ -28,6 +28,9 @@ export const EVENTS = {
   /** Case 12 : elle a récupéré le pass. */
   'case12-pass': () => '🎟️ Case 12 : Margot a récupéré le pass extraterrestre (valable 10 018 ans, utilisable une fois).',
 
+  /** Case 15 : elle a dit oui deux fois et regarde son cadeau d'anniversaire. */
+  'case15-anniversaire': () => "🎂 Case 15 : Margot a ouvert son cadeau d'anniversaire et regarde la vidéo « L'énorme boîte à souvenirs de Margot ».",
+
   /** Case 13 : fin du jeu « Manech ou philosophe ? ». */
   'case13-bisous': (d) =>
     `🏛️ Case 13 (Manech ou philosophe ?) : ${int(d.correct, 5)}/5 bonnes réponses.\n💋 Elle te doit ${bisous(int(d.kisses, 5))}.`,

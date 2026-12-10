@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { burstHearts } from '../../utils/effects'
 import { duckMusic, sfx } from '../../utils/sound'
+import { notify } from '../../utils/notify'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 
 const VIDEO_SRC = 'media/boite-a-souvenirs.mp4'
@@ -52,6 +53,7 @@ export function Day15BirthdayVideo({ completedAt, onComplete }: InteractiveSurpr
     flushSync(() => setStep('video'))
     startVideo()
     onComplete()
+    notify('case15-anniversaire')
     window.setTimeout(() => burstHearts({ x: 0.5, y: 0.4 }), 150)
   }
 
