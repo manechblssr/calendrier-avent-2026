@@ -172,7 +172,7 @@ export function OpeningStage({ data, from, intensity, onDone }: OpeningStageProp
   })
 
   return (
-    <div ref={scope} className="fixed inset-0 z-50" aria-hidden>
+    <div ref={scope} className="opening-stage fixed inset-0 z-50" aria-hidden>
       <div className="stage-backdrop absolute inset-0" style={{ opacity: 0 }} />
 
       <div

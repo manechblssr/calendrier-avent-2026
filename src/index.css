@@ -959,3 +959,8 @@ button {
   box-shadow: 0 20px 40px -18px rgba(60, 20, 30, 0.7);
 }
 .bday-frame video { border-radius: 12px; }
+
+/* L'ouverture spectaculaire se joue toujours, même avec « Réduire les animations » */
+.opening-stage .stage-rays-spin {
+  animation: rays-spin 16s linear infinite !important;
+}

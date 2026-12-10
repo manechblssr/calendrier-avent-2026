@@ -127,6 +127,7 @@ export default function App() {
       </main>
 
       {stage && (
+        <MotionConfig reducedMotion="never">
         <OpeningStage
           key={stage.day}
           data={calendarDays[stage.day - 1]}
@@ -134,6 +135,7 @@ export default function App() {
           intensity={calendarDays[stage.day - 1].size === 'big' ? 'big' : 'medium'}
           onDone={handleStageDone}
         />
+        </MotionConfig>
       )}
 
       <DayModal

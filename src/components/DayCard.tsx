@@ -109,7 +109,8 @@ export function DayCard({ data, status, index, onLocked, onOpened, onView, onDra
     }
     if (status === 'available') {
       sfx('tap')
-      if (data.size !== 'sm' && !reducedMotion()) return onDramaticOpen(data.day, scope.current.getBoundingClientRect())
+      // Grandes et moyennes cases : ouverture spectaculaire, même si l'appareil demande moins d'animations
+      if (data.size !== 'sm') return onDramaticOpen(data.day, scope.current.getBoundingClientRect())
       return playOpening()
     }
     sfx('tap')
