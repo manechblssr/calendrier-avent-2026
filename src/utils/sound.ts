@@ -294,3 +294,10 @@ function startMusic() {
   window.setInterval(scheduleMusic, 250)
   scheduleMusic()
 }
+
+/** Coupe la musique de fond le temps d'une vidéo (true), puis la remet (false). */
+export function duckMusic(ducked: boolean): void {
+  if (!ctx || !musicBus) return
+  musicBus.gain.cancelScheduledValues(ctx.currentTime)
+  musicBus.gain.setTargetAtTime(ducked ? 0 : MUSIC_VOLUME, ctx.currentTime, 0.3)
+}
