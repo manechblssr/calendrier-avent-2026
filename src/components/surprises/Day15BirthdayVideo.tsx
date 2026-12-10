@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { burstHearts } from '../../utils/effects'
 import { duckMusic, sfx } from '../../utils/sound'
@@ -12,12 +13,32 @@ type Step = 'warning' | 'sure' | 'video' | 'later'
 /**
  * Case 15 : son cadeau d'anniversaire (une vidéo), protégé par deux confirmations.
  * Un « non » à n'importe quelle étape : « La prochaine fois je viens avec… ».
+ * La vidéo démarre toute seule au dernier « Oui ».
  */
 export function Day15BirthdayVideo({ completedAt, onComplete }: InteractiveSurpriseProps) {
   const [step, setStep] = useState<Step>(completedAt ? 'video' : 'warning')
+  const videoRef = useRef<HTMLVideoElement>(null)
 
-  // La musique de fond se tait pendant la vidéo
-  useEffect(() => () => duckMusic(false), [])
+  /**
+   * Lance la vidéo. Appelé pendant le toucher sur « Oui » : Safari iOS n'autorise
+   * la lecture avec le son que dans un geste. Si c'est refusé, on lance sans le son.
+   */
+  const startVideo = () => {
+    const v = videoRef.current
+    if (!v) return
+    duckMusic(true)
+    v.play().catch(() => {
+      v.muted = true
+      v.play().catch(() => {})
+    })
+  }
+
+  // Case déjà vue : la vidéo repart dès l'ouverture ; la musique revient à la fermeture
+  useEffect(() => {
+    if (completedAt) startVideo()
+    return () => duckMusic(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const no = () => {
     sfx('bonk')
@@ -27,9 +48,10 @@ export function Day15BirthdayVideo({ completedAt, onComplete }: InteractiveSurpr
   const yes = () => {
     sfx('tap')
     if (step === 'warning') return setStep('sure')
-    setStep('video')
+    // La vidéo est affichée immédiatement (flushSync) pour démarrer dans le même toucher
+    flushSync(() => setStep('video'))
+    startVideo()
     onComplete()
-    sfx('fanfare')
     window.setTimeout(() => burstHearts({ x: 0.5, y: 0.4 }), 150)
   }
 
@@ -105,31 +127,31 @@ export function Day15BirthdayVideo({ completedAt, onComplete }: InteractiveSurpr
             </p>
           </motion.div>
         )}
-
-        {step === 'video' && (
-          <motion.div
-            key="video"
-            initial={{ opacity: 0, y: 20, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-          >
-            <h3 className="font-script text-4xl leading-tight text-framboise">{VIDEO_TITLE}</h3>
-            <div className="bday-frame mx-auto mt-4 overflow-hidden rounded-2xl">
-              <video
-                src={VIDEO_SRC}
-                controls
-                playsInline
-                preload="metadata"
-                autoPlay={!completedAt}
-                onPlay={() => duckMusic(true)}
-                onPause={() => duckMusic(false)}
-                onEnded={() => duckMusic(false)}
-                className="block max-h-[60dvh] w-full bg-black"
-              />
-            </div>
-          </motion.div>
-        )}
       </AnimatePresence>
+
+      {/* Hors de la transition : montée tout de suite, pour démarrer dans le toucher */}
+      {step === 'video' && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+        >
+          <h3 className="font-script text-4xl leading-tight text-framboise">{VIDEO_TITLE}</h3>
+          <div className="bday-frame mx-auto mt-4 overflow-hidden rounded-2xl">
+            <video
+              ref={videoRef}
+              src={VIDEO_SRC}
+              controls
+              playsInline
+              preload="auto"
+              onPlay={() => duckMusic(true)}
+              onPause={() => duckMusic(false)}
+              onEnded={() => duckMusic(false)}
+              className="block max-h-[60dvh] w-full bg-black"
+            />
+          </div>
+        </motion.div>
+      )}
     </div>
   )
 }
