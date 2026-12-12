@@ -6,19 +6,68 @@ import { prefersReducedMotion } from '../../utils/motionPreference'
 import type { InteractiveSurpriseProps } from './interactiveRegistry'
 import { sfx } from '../../utils/sound'
 
-const PAINTING_SRC = 'photos/tableau-manech-3-ans.jpg'
-const PAINTING_TITLE = 'Manech 3 ans'
+/** Un tableau emballé : ce qui change d'une case à l'autre. */
+interface PaintingGiftConfig {
+  src: string
+  title: string
+  /** Taille du paquet (au format du tableau), en px */
+  width: number
+  height: number
+  intro: string
+  waitingText: string
+  /** Demande « Es-tu sûre ? » avant d'ouvrir */
+  confirm?: boolean
+  events: { open: string; wait: string }
+}
 
-type Phase = 'wrapped' | 'waiting' | 'unwrapping' | 'revealed'
+type Phase = 'wrapped' | 'waiting' | 'confirm' | 'unwrapping' | 'revealed'
 
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
 
+/** Case 5 : le tableau « Manech 3 ans ». */
+export function Day5PaintingGift(props: InteractiveSurpriseProps) {
+  return (
+    <PaintingGift
+      {...props}
+      config={{
+        src: 'photos/tableau-manech-3-ans.jpg',
+        title: 'Manech 3 ans',
+        width: 190,
+        height: 285,
+        intro: "Un cadeau t'attend. Tu l'ouvres maintenant, ou on attend de se voir ?",
+        waitingText: "D'accord, on l'ouvrira ensemble. Il t'attend sagement… enfin, presque.",
+        events: { open: 'case5-tableau-ouvert', wait: 'case5-attendre' },
+      }}
+    />
+  )
+}
+
+/** Case 24 : le tableau « L'ange aux marguerites », avec une confirmation. */
+export function Day24AngelPainting(props: InteractiveSurpriseProps) {
+  return (
+    <PaintingGift
+      {...props}
+      config={{
+        src: 'photos/tableau-ange-aux-marguerites.jpg',
+        title: "L'ange aux marguerites",
+        width: 210,
+        height: 280,
+        intro: "Un dernier cadeau t'attend. Tu veux le voir maintenant, ou attendre qu'on se voie ?",
+        waitingText: "D'accord, on le découvrira ensemble. Il t'attend sagement… enfin, presque.",
+        confirm: true,
+        events: { open: 'case24-tableau-ouvert', wait: 'case24-attendre' },
+      }}
+    />
+  )
+}
+
 /**
- * Case 5 : un cadeau emballé qui tremble.
+ * Un cadeau emballé au format du tableau, qui tremble.
  * « Attendre qu'on se voie » → il reste emballé ; « Ouvrir maintenant » →
- * déballage, puis le tableau « Manech 3 ans » surgit dans son cadre doré.
+ * (« Es-tu sûre ? » si demandé) déballage, puis le tableau surgit dans son cadre doré.
  */
-export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpriseProps) {
+function PaintingGift({ completedAt, onComplete, config }: InteractiveSurpriseProps & { config: PaintingGiftConfig }) {
+  const { src: PAINTING_SRC, title: PAINTING_TITLE } = config
   const [phase, setPhase] = useState<Phase>(completedAt ? 'revealed' : 'wrapped')
   const [animateReveal, setAnimateReveal] = useState(false)
   const [scope, animate] = useAnimate<HTMLDivElement>()
@@ -27,11 +76,23 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
   useEffect(() => {
     const img = new Image()
     img.src = PAINTING_SRC
-  }, [])
+  }, [PAINTING_SRC])
+
+  const askOpen = () => {
+    if (config.confirm) {
+      sfx('tap')
+      setPhase('confirm')
+    } else void unwrap()
+  }
+
+  const wait_ = () => {
+    notify(config.events.wait)
+    setPhase('waiting')
+  }
 
   const unwrap = async () => {
     if (phase === 'unwrapping') return
-    notify('case5-tableau-ouvert')
+    notify(config.events.open)
     setPhase('unwrapping')
     if (!prefersReducedMotion()) {
       await wait(30)
@@ -63,14 +124,12 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
       <AnimatePresence mode="wait">
         {phase !== 'revealed' ? (
           <motion.div key="gift" exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-            <p className="text-encre-doux">
-              {phase === 'waiting'
-                ? "D'accord, on l'ouvrira ensemble. Il t'attend sagement… enfin, presque."
-                : "Un cadeau t'attend. Tu l'ouvres maintenant, ou on attend de se voir ?"}
+            <p className={phase === 'confirm' ? 'font-serif text-2xl font-bold italic text-houx' : 'text-encre-doux'}>
+              {phase === 'waiting' ? config.waitingText : phase === 'confirm' ? 'Es-tu sûre ?' : config.intro}
             </p>
 
             {/* Le cadeau : un paquet plat, au format du tableau (portrait 2:3) */}
-            <div ref={scope} className="relative mx-auto mt-6 h-[285px] w-[190px]">
+            <div ref={scope} className="relative mx-auto mt-6" style={{ width: config.width, height: config.height }}>
               <div className={`gift-wrap absolute inset-0 ${phase === 'unwrapping' ? '' : 'gift-shake'}`}>
                 <div className="gift-flash pointer-events-none absolute left-1/2 top-1/2 -ml-[130px] -mt-[130px] h-[260px] w-[260px] rounded-full" style={{ opacity: 0 }} />
                 {/* Épaisseur du châssis, visible sur le côté */}
@@ -98,23 +157,20 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
               >
                 <motion.button
                   type="button"
-                  onClick={unwrap}
+                  onClick={phase === 'confirm' ? () => void unwrap() : askOpen}
                   whileTap={{ scale: 0.95 }}
                   className="relative min-h-14 overflow-hidden rounded-full bg-gradient-to-r from-bonbon via-framboise to-houx px-6 py-3 font-bold text-white shadow-[0_10px_24px_-8px_rgba(231,84,128,0.8)] ring-2 ring-or/70"
                 >
-                  <span className="relative z-10">{phase === 'waiting' ? 'Finalement, je l’ouvre' : 'Ouvrir maintenant'}</span>
+                  <span className="relative z-10">{phase === 'confirm' ? 'Oui, je l’ouvre' : phase === 'waiting' ? 'Finalement, je l’ouvre' : 'Ouvrir maintenant'}</span>
                   <span className="kiss-shine" aria-hidden />
                 </motion.button>
-                {phase === 'wrapped' && (
+                {(phase === 'wrapped' || phase === 'confirm') && (
                   <button
                     type="button"
-                    onClick={() => {
-                      notify('case5-attendre')
-                      setPhase('waiting')
-                    }}
+                    onClick={wait_}
                     className="min-h-12 rounded-full border-2 border-or/60 bg-white/80 px-6 py-2.5 font-bold text-encre-doux"
                   >
-                    Attendre qu'on se voie
+                    {phase === 'confirm' ? "Non, j'attends qu'on se voie" : "Attendre qu'on se voie"}
                   </button>
                 )}
               </motion.div>
@@ -122,7 +178,7 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
           </motion.div>
         ) : (
           <motion.div key="painting" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <Painting animated={animateReveal} />
+            <Painting animated={animateReveal} src={PAINTING_SRC} title={PAINTING_TITLE} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -131,7 +187,7 @@ export function Day5PaintingGift({ completedAt, onComplete }: InteractiveSurpris
 }
 
 /** Le tableau dans son cadre doré : il surgit, s'agite, rebondit puis se pose au centre. */
-function Painting({ animated }: { animated: boolean }) {
+function Painting({ animated, src: PAINTING_SRC, title: PAINTING_TITLE }: { animated: boolean; src: string; title: string }) {
   const reduced = prefersReducedMotion()
   const dynamic = animated && !reduced
   return (

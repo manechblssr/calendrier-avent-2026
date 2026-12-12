@@ -25,6 +25,10 @@ export const EVENTS = {
   'case5-tableau-ouvert': () => '🖼️ Case 5 : Margot a ouvert le cadeau et découvert le tableau « Manech 3 ans ».',
   'case5-attendre': () => '⏳ Case 5 : Margot préfère attendre qu’on se voie pour ouvrir le cadeau.',
 
+  /** Case 24 : le tableau « L'ange aux marguerites ». */
+  'case24-tableau-ouvert': () => "🖼️ Case 24 : Margot a ouvert le cadeau et découvert le tableau « L'ange aux marguerites ».",
+  'case24-attendre': () => '⏳ Case 24 : Margot préfère attendre qu’on se voie pour découvrir le tableau.',
+
   /** Case 12 : elle a récupéré le pass. */
   'case12-pass': () => '🎟️ Case 12 : Margot a récupéré le pass extraterrestre (valable 10 018 ans, utilisable une fois).',
 
